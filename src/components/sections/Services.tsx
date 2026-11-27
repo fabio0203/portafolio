@@ -1,7 +1,9 @@
 import { SectionReveal } from '../ui/SectionReveal'
-import { siteData } from '../../data/content'
+import { useSite } from '../../i18n/LangContext'
 
 export function Services() {
+  const siteData = useSite()
+  const ui = siteData.ui
   return (
     <section
       id="services"
@@ -18,7 +20,7 @@ export function Services() {
               style={{ color: 'var(--color-accent)' }}
             >
               <span className="w-6 h-px" style={{ background: 'var(--color-accent)' }} />
-              Servicios
+              {ui.servicesKicker}
             </span>
             <h2
               className="leading-tight tracking-tight"
@@ -29,7 +31,7 @@ export function Services() {
                 color: 'var(--color-text)',
               }}
             >
-              Qué hacemos
+              {ui.servicesTitle}
             </h2>
           </SectionReveal>
           <SectionReveal delay={0.1}>
@@ -37,7 +39,7 @@ export function Services() {
               className="md:self-end text-base leading-relaxed"
               style={{ color: 'var(--color-muted)' }}
             >
-              Trabajamos con clientes que quieren resultados concretos: más velocidad, menos fricción, más conversiones. Cada proyecto empieza entendiendo tu negocio, no el código.
+              {ui.servicesIntro}
             </p>
           </SectionReveal>
         </div>

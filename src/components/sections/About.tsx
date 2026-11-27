@@ -1,8 +1,10 @@
 import { SectionReveal } from '../ui/SectionReveal'
-import { siteData } from '../../data/content'
+import { useSite } from '../../i18n/LangContext'
 import { assetUrl } from '../../lib/assetUrl'
 
 export function About() {
+  const siteData = useSite()
+  const ui = siteData.ui
   return (
     <section id="about" className="py-32 md:py-48 px-6 md:px-12 max-w-7xl mx-auto">
       <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-center">
@@ -54,7 +56,7 @@ export function About() {
               style={{ color: 'var(--color-accent)' }}
             >
               <span className="w-6 h-px" style={{ background: 'var(--color-accent)' }} />
-              Sobre Almanac
+              {ui.aboutKicker}
             </span>
           </SectionReveal>
 
@@ -68,9 +70,9 @@ export function About() {
                 color: 'var(--color-text)',
               }}
             >
-              Tecnología con propósito.{' '}
+              {ui.aboutTitle}{' '}
               <span style={{ color: 'var(--color-muted)' }}>
-                Resultados medibles.
+                {ui.aboutTitle2}
               </span>
             </h2>
           </SectionReveal>

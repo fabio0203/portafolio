@@ -2,13 +2,13 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { gsap } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
-import { siteData } from '../../data/content'
-import { useContactModal } from '../../context/ContactModalContext'
+import { useSite } from '../../i18n/LangContext'
+import { registrarEvento } from '../../lib/track'
 
 export function Hero() {
+  const siteData = useSite()
   const headlineRef = useRef<HTMLHeadingElement>(null)
   const reduced = useReducedMotion()
-  const { openModal } = useContactModal()
 
   useEffect(() => {
     if (!headlineRef.current) return
@@ -123,7 +123,10 @@ export function Hero() {
           className="flex flex-wrap items-center gap-4"
         >
           <button
-            onClick={openModal}
+            onClick={() => {
+              registrarEvento('cta_auditoria', 'hero')
+              document.querySelector('#audit')?.scrollIntoView({ behavior: 'smooth' })
+            }}
             className="group inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold text-sm transition-all duration-300"
             style={{
               background: 'var(--color-accent)',

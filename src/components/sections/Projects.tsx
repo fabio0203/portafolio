@@ -2,10 +2,12 @@ import { motion } from 'framer-motion'
 import { SectionReveal } from '../ui/SectionReveal'
 import { Tag } from '../ui/Tag'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
-import { siteData, type Project } from '../../data/content'
+import { type Project } from '../../data/content'
+import { useSite } from '../../i18n/LangContext'
 import { assetUrl } from '../../lib/assetUrl'
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const ui = useSite().ui
   const reduced = useReducedMotion()
   const isClickable = project.href !== null && !project.badge
 
@@ -28,7 +30,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <span style={{ color: 'var(--color-accent)', fontSize: '1rem' }}>◈</span>
           </div>
           <span className="text-xs uppercase tracking-widest" style={{ color: 'var(--color-border)' }}>
-            Próximamente
+            {ui.soon}
           </span>
         </div>
         {/* Imagen encima */}
@@ -125,6 +127,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export function Projects() {
+  const siteData = useSite()
+  const ui = siteData.ui
   return (
     <section
       id="projects"
@@ -140,7 +144,7 @@ export function Projects() {
                 style={{ color: 'var(--color-accent)' }}
               >
                 <span className="w-6 h-px" style={{ background: 'var(--color-accent)' }} />
-                Proyectos
+                {ui.projectsKicker}
               </span>
               <h2
                 className="leading-tight tracking-tight"
@@ -151,7 +155,7 @@ export function Projects() {
                   color: 'var(--color-text)',
                 }}
               >
-                Más trabajo destacado
+                {ui.projectsTitle}
               </h2>
             </SectionReveal>
           </div>

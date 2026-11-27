@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useReducedMotion } from './hooks/useReducedMotion'
 import { useLenis } from './hooks/useLenis'
 import { ContactModalProvider } from './context/ContactModalContext'
@@ -11,12 +12,18 @@ import { CaseStudies } from './components/sections/CaseStudies'
 import { Projects } from './components/sections/Projects'
 import { Services } from './components/sections/Services'
 import { Contact } from './components/sections/Contact'
+import { Packages } from './components/sections/Packages'
+import { Audit } from './components/sections/Audit'
+import { LangProvider } from './i18n/LangContext'
+import { registrarVisita } from './lib/track'
 
 export default function App() {
   const reduced = useReducedMotion()
   useLenis(reduced)
+  useEffect(() => registrarVisita(), [])
 
   return (
+    <LangProvider>
     <ContactModalProvider>
       <CustomCursor />
       <Navbar />
@@ -26,10 +33,13 @@ export default function App() {
         <CaseStudies />
         <Projects />
         <Services />
+        <Packages />
+        <Audit />
         <Contact />
       </main>
       <Footer />
       <ContactModal />
     </ContactModalProvider>
+    </LangProvider>
   )
 }

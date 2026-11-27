@@ -1,25 +1,40 @@
 // ─── CONTENIDO DEL SITIO ─────────────────────────────────────────────
-// Cambia aquí para actualizar textos en todo el sitio.
+// Cambia aquí para actualizar textos en todo el sitio, en español (es) y en inglés (en).
 
-export const siteData = {
+// ── Ajustes generales ────────────────────────────────────────────────
+export const config = {
+  // WhatsApp de Panamá: solo dígitos, con prefijo de país (507…)
+  whatsappNumero: '507XXXXXXXX', // TODO: pon aquí la línea de Panamá
+  whatsappVisible: '+507 XXXX-XXXX', // TODO: cómo se muestra en la web
+  email: 'almanac.dev.tech@gmail.com',
+  // URL de la aplicación web de Apps Script (la misma del panel de Alfred).
+  // Vacía = la web funciona igual, pero no mide visitas ni guarda solicitudes.
+  apiWeb: '',
+  // Mostrar los precios "desde" en la sección de paquetes
+  mostrarPrecios: true,
+}
+
+export type Lang = 'es' | 'en'
+
+const es = {
   // ── Marca ─────────────────────────────────────────────────────────
   name: 'Almanac',
-  title: 'Consultora Tecnológica',
-  heroHeadline: 'Tecnología que hace crecer tu negocio.',
+  title: 'Webs y sistemas para negocios',
+  heroHeadline: 'Tu negocio, abierto y vendiendo las 24 horas.',
   heroSubtitle:
-    'En Almanac nos asociamos con negocios para impulsar su crecimiento en cada área digital: desarrollo web, sistemas de gestión a medida, SEO y automatización.',
-  heroCta: 'Hablemos',
+    'Hacemos webs que atraen clientes, sistemas que trabajan solos (reservas, presupuestos, pagos, clientes) y te ponemos primero en Google. Tú atiendes el negocio; el sistema hace el resto.',
+  heroCta: 'Auditoría gratis de mi web',
   heroCta2: 'Ver nuestro trabajo',
 
-  email: 'almanac.dev.tech@gmail.com',
-  whatsapp: '+53 5650 1045',
-  whatsappHref: 'https://wa.me/5356501045',
+  email: config.email,
+  whatsapp: config.whatsappVisible,
+  whatsappTexto: 'Hola, vengo de la web de Almanac y quiero saber más sobre sus servicios',
 
   // ── Sobre Almanac ─────────────────────────────────────────────────
   aboutText: [
-    'Almanac es una consultora tecnológica que acompaña a los negocios en su crecimiento digital. No entregamos "páginas bonitas" ni "sistemas por construir": entregamos herramientas con un propósito de negocio: webs que posicionan y atraen clientes, sistemas que dan control real sobre las operaciones, automatizaciones que ahorran horas de trabajo.',
-    'Trabajamos de cerca con cada cliente, entendiendo su negocio antes de escribir una sola línea de código, y entregando soluciones rápidas, sólidas y pensadas para crecer junto a ellos. Nuestro trabajo se mide en resultados.',
-    'Detrás de Almanac está Fabio Turiño Rodríguez, ingeniero de software especializado en desarrollo web y sistemas de gestión, con experiencia comprobada construyendo soluciones digitales para empresas en Panamá y la región. Cada proyecto refleja un compromiso directo con la calidad y el resultado.',
+    'Almanac es un estudio de tecnología para negocios. No entregamos "páginas bonitas" ni "sistemas por construir": entregamos herramientas con un propósito de negocio. Webs que posicionan y atraen clientes, sistemas que dan control real sobre las operaciones y automatizaciones que ahorran horas de trabajo.',
+    'Trabajamos de cerca con cada cliente: entendemos su negocio antes de escribir una sola línea de código y entregamos soluciones rápidas, sólidas y pensadas para crecer con él. Nuestro trabajo se mide en resultados.',
+    'Detrás de Almanac está Fabio Turiño Rodríguez, ingeniero de software especializado en desarrollo web y sistemas de gestión, con proyectos entregados para empresas de distintos países. Cada proyecto refleja un compromiso directo con la calidad y el resultado.',
   ],
   aboutPhoto: '/logo-almanac.png',
 
@@ -27,38 +42,85 @@ export const siteData = {
   services: [
     {
       icon: '⬡',
-      title: 'Desarrollo web profesional',
+      title: 'Webs que venden',
       description:
-        'Sitios rápidos, modernos y optimizados para convertir visitantes en clientes.',
+        'Sitios rápidos, modernos y pensados para convertir visitas en clientes: reservas, presupuestos o pedidos desde el móvil.',
     },
     {
       icon: '◈',
       title: 'Sistemas de gestión a medida',
       description:
-        'Software hecho para tu negocio: inventario, ventas, finanzas y reportes.',
+        'Reservas, clientes, presupuestos, inventario, cobros y reportes en un solo panel, hecho para tu forma de trabajar.',
     },
     {
       icon: '◎',
-      title: 'Posicionamiento SEO',
+      title: 'Primero en Google',
       description:
-        'Que tu negocio aparezca en Google cuando tus clientes te buscan. Resultados medibles.',
+        'Posicionamiento SEO y Google Maps para que te encuentren cuando te buscan. Resultados medibles.',
     },
     {
       icon: '◇',
       title: 'Automatización',
       description:
-        'Eliminamos tareas repetitivas y conectamos tus herramientas para que tu equipo gane tiempo.',
+        'Respuestas, recordatorios y avisos automáticos para que ningún cliente se quede esperando.',
     },
   ],
+
+  // ── Paquetes ─────────────────────────────────────────────────────
+  packages: [
+    {
+      name: 'Web que vende',
+      price: 'Desde $1.500',
+      period: 'pago único',
+      description: 'Para negocios que necesitan una web profesional que atraiga clientes.',
+      items: [
+        'Diseño a medida, rápido y pensado para móvil',
+        'Botón de WhatsApp, formulario y llamada',
+        'SEO básico y ficha de Google Maps',
+        'Dominio, hosting y correo configurados',
+        '30 días de soporte',
+      ],
+      featured: false,
+    },
+    {
+      name: 'Web + Sistema',
+      price: 'Desde $3.500',
+      period: 'pago único',
+      description: 'Para negocios que quieren que la web trabaje sola: reservas, presupuestos y clientes.',
+      items: [
+        'Todo lo de "Web que vende"',
+        'Sistema de reservas, citas o presupuestos',
+        'Panel con clientes, agenda y cobros',
+        'Avisos automáticos por WhatsApp o correo',
+        'Posicionamiento SEO en las búsquedas de tu zona',
+      ],
+      featured: true,
+    },
+    {
+      name: 'Plataforma a medida',
+      price: 'Desde $5.000',
+      period: 'pago único',
+      description: 'Para negocios con procesos propios: portales de clientes, pagos e integraciones.',
+      items: [
+        'Portal de clientes y panel de oficina',
+        'Pagos en línea e integraciones',
+        'Automatizaciones a medida',
+        'Formación al equipo',
+        'Soporte prioritario',
+      ],
+      featured: false,
+    },
+  ],
+  maintenance: 'Mantenimiento, seguridad y mejoras: desde $99 al mes.',
 
   // ── Casos de estudio ──────────────────────────────────────────────
   caseStudies: [
     {
       id: 'case-01',
-      tag: 'Desarrollo Web · SEO · Panamá',
-      title: 'Pacunato S.A. — De invisible a referente en su sector',
+      tag: 'Desarrollo Web · SEO',
+      title: 'Pacunato S.A.: de invisible a referente en su sector',
       problem:
-        'Pacunato S.A., empresa de importación y exportación en Panamá, no tenía ninguna presencia digital. Era invisible para cualquier cliente que buscara sus servicios en internet.',
+        'Pacunato S.A., empresa de importación y exportación, no tenía ninguna presencia digital. Era invisible para cualquier cliente que buscara sus servicios en internet.',
       solution:
         'Construimos desde cero una presencia digital completa: un sitio web optimizado para conversión, una estrategia SEO integral, automatizaciones de correo y un recurso descargable para captar clientes potenciales.',
       metrics: [
@@ -76,27 +138,27 @@ export const siteData = {
     },
     {
       id: 'case-02',
-      tag: 'Software a Medida · Django · Python',
-      title: 'ASTROGestión — Sistema de gestión integral para negocios que funciona sin internet',
+      tag: 'Software a medida · Django · Python',
+      title: 'ASTROGestión: sistema de gestión integral que funciona sin internet',
       problem:
-        'Los pequeños y medianos negocios manejan su inventario, ventas y gastos en papel o en hojas de cálculo sueltas, sin visibilidad real de su rentabilidad. En entornos con internet inestable, las soluciones en la nube no sirven.',
+        'Los pequeños y medianos negocios manejan su inventario, ventas y gastos en papel o en hojas de cálculo sueltas, sin visibilidad real de su rentabilidad. Donde internet es inestable, las soluciones en la nube no sirven.',
       solution:
-        'Desarrollamos ASTROGestión, un sistema de gestión integral que centraliza toda la operación de un negocio y funciona 100% sin conexión a internet, sobre la propia red local, con varios dispositivos trabajando en tiempo real.',
+        'Desarrollamos ASTROGestión, un sistema de gestión integral que centraliza toda la operación de un negocio y funciona 100% sin conexión, sobre la propia red local, con varios dispositivos trabajando en tiempo real.',
       features: [
-        'Inventario dual (mostrador y almacén) con costo promedio ponderado — una función que los sistemas básicos no ofrecen',
+        'Inventario dual (mostrador y almacén) con costo promedio ponderado, algo que los sistemas básicos no ofrecen',
         'Ventas, gastos categorizados, facturación y cierre de caja',
         'Reportes exportables a Excel y PDF, con submayor contable',
         'Múltiples usuarios con roles y permisos personalizados',
-        'Operación 100% offline — los datos nunca salen del negocio',
+        'Operación 100% offline: los datos nunca salen del negocio',
       ],
       differentiator:
-        'Operación 100% offline — la mayor limitación del entorno, convertida en ventaja competitiva. Los datos nunca salen del negocio.',
+        'Operación 100% offline: la mayor limitación del entorno, convertida en ventaja competitiva. Los datos nunca salen del negocio.',
       link: 'https://fabio0203.github.io/almanac/',
       linkText: 'Conocer ASTROGestión',
-      image: '/placeholder-case2.jpg', // TODO: reemplaza con captura real
+      image: '/astrogestion.png',
       tags: ['Django', 'Python', 'SQLite / PostgreSQL'],
     },
-  ] as const satisfies CaseStudy[],
+  ] as CaseStudy[],
 
   // ── Proyectos ─────────────────────────────────────────────────────
   projects: [
@@ -105,8 +167,8 @@ export const siteData = {
       description:
         'Sitio web y sistema propio de gestión de reservas para un negocio de alquiler turístico.',
       image: '/casa-jayfe.png',
-      tags: ['Web', 'Sistema de Reservas'],
-      href: '#' as string | null,
+      tags: ['Web', 'Sistema de reservas'],
+      href: null,
     },
     {
       title: 'CubaNexus',
@@ -114,16 +176,16 @@ export const siteData = {
         'Plataforma de inversión con pasarelas de pago para una firma de consultoría financiera.',
       image: '/cubanexus.png',
       tags: ['Plataforma SaaS'],
-      href: null as string | null,
+      href: null,
       badge: 'En desarrollo',
     },
     {
-      title: 'Menú Digital',
+      title: 'Menú digital',
       description:
         'Menú digital interactivo para restaurante, accesible desde el móvil del comensal.',
       image: '/poseidon.png',
       tags: ['Web', 'Restaurante'],
-      href: '#' as string | null,
+      href: null,
     },
     {
       title: 'Aldaba',
@@ -131,10 +193,228 @@ export const siteData = {
         'Sitio web con sistema de gestión de contenidos para una empresa local.',
       image: '/aldaba.png',
       tags: ['Web', 'Gestión'],
-      href: '#' as string | null,
+      href: null,
+    },
+  ] as Project[],
+
+  // ── Textos de la interfaz ────────────────────────────────────────
+  ui: {
+    nav: { about: 'Nosotros', cases: 'Casos', projects: 'Proyectos', services: 'Servicios', packages: 'Paquetes', audit: 'Auditoría gratis', contact: 'Contacto' },
+    talk: 'Hablemos',
+    menu: 'Menú',
+    close: 'Cerrar',
+    aboutKicker: 'Sobre Almanac',
+    aboutTitle: 'Tecnología con propósito.',
+    aboutTitle2: 'Resultados medibles.',
+    casesKicker: 'Casos de estudio',
+    casesTitle: 'Resultados reales.',
+    casesTitle2: 'No promesas.',
+    challenge: 'El reto',
+    solution: 'La solución',
+    difference: 'Lo que lo hace diferente',
+    soon: 'Próximamente',
+    seeProject: 'Ver proyecto',
+    projectsKicker: 'Proyectos',
+    projectsTitle: 'Más trabajo destacado',
+    servicesKicker: 'Servicios',
+    servicesTitle: 'Qué hacemos',
+    servicesIntro:
+      'Trabajamos con negocios que quieren resultados concretos: más clientes, menos trabajo manual y más ventas. Cada proyecto empieza entendiendo tu negocio, no el código.',
+    packagesKicker: 'Paquetes',
+    packagesTitle: 'Elige cómo empezar.',
+    packagesTitle2: 'Precio claro, sin sorpresas.',
+    packagesCta: 'Lo quiero',
+    packagesPopular: 'El más pedido',
+    auditKicker: 'Auditoría gratis',
+    auditTitle: '¿Tu web te está haciendo perder clientes?',
+    auditText:
+      'Déjanos tu web y en 48 horas te mandamos una auditoría gratis: velocidad, posición en Google, cómo se ve en el móvil y qué te está costando clientes. Sin compromiso.',
+    auditPoints: ['Velocidad y móvil', 'Posición en Google y Maps', 'Qué le falta para vender'],
+    form: {
+      name: 'Tu nombre',
+      business: 'Nombre del negocio',
+      website: 'Tu web (si tienes)',
+      email: 'Correo',
+      phone: 'WhatsApp',
+      need: '¿Qué te gustaría mejorar?',
+      send: 'Quiero mi auditoría gratis',
+      sending: 'Enviando…',
+      ok: '¡Recibido! Te escribimos en menos de 48 horas.',
+      error: 'No se pudo enviar. Escríbenos por WhatsApp y lo vemos ahí.',
+      required: 'Pon al menos tu nombre y un correo o WhatsApp.',
+      privacy: 'Solo usamos tus datos para enviarte la auditoría.',
+    },
+    contactKicker: 'Contacto',
+    contactTitle: '¿Tienes un proyecto',
+    contactTitle2: 'en mente?',
+    contactText: 'Cuéntanos qué necesita tu negocio. Respondemos rápido y sin compromiso.',
+    modalTitle: '¿Cómo prefieres contactarnos?',
+    modalText: 'Respondemos rápido y sin compromiso.',
+    emailSubject: 'Web de Almanac',
+  },
+}
+
+export type SiteData = typeof es
+
+const en: SiteData = {
+  name: 'Almanac',
+  title: 'Websites and systems for businesses',
+  heroHeadline: 'Your business, open and selling 24/7.',
+  heroSubtitle:
+    'We build websites that bring in customers, systems that run on their own (bookings, quotes, payments, clients) and we get you to the top of Google. You run the business; the system does the rest.',
+  heroCta: 'Free website audit',
+  heroCta2: 'See our work',
+
+  email: config.email,
+  whatsapp: config.whatsappVisible,
+  whatsappTexto: "Hi, I found Almanac's website and I'd like to know more about your services",
+
+  aboutText: [
+    'Almanac is a technology studio for businesses. We don’t deliver "pretty pages" or "systems to be built": we deliver tools with a business purpose. Websites that rank and attract customers, systems that give real control over operations, and automations that save hours of work.',
+    'We work closely with every client: we understand the business before writing a single line of code, and we deliver fast, solid solutions built to grow with it. Our work is measured in results.',
+    'Behind Almanac is Fabio Turiño Rodríguez, a software engineer specialized in web development and management systems, with projects delivered for companies in several countries. Every project reflects a direct commitment to quality and results.',
+  ],
+  aboutPhoto: '/logo-almanac.png',
+
+  services: [
+    { icon: '⬡', title: 'Websites that sell', description: 'Fast, modern sites built to turn visitors into customers: bookings, quotes or orders right from their phone.' },
+    { icon: '◈', title: 'Custom management systems', description: 'Bookings, clients, quotes, inventory, payments and reports in one dashboard, built around the way you work.' },
+    { icon: '◎', title: 'Top of Google', description: 'SEO and Google Maps so customers find you when they search. Measurable results.' },
+    { icon: '◇', title: 'Automation', description: 'Automatic replies, reminders and alerts so no customer is ever left waiting.' },
+  ],
+
+  packages: [
+    {
+      name: 'Website that sells',
+      price: 'From $1,500',
+      period: 'one-time',
+      description: 'For businesses that need a professional website that brings in customers.',
+      items: ['Custom, fast, mobile-first design', 'WhatsApp button, form and click-to-call', 'Basic SEO and Google Maps profile', 'Domain, hosting and email set up', '30 days of support'],
+      featured: false,
+    },
+    {
+      name: 'Website + System',
+      price: 'From $3,500',
+      period: 'one-time',
+      description: 'For businesses that want the website to work on its own: bookings, quotes and clients.',
+      items: ['Everything in "Website that sells"', 'Booking, appointment or quote system', 'Dashboard with clients, calendar and payments', 'Automatic WhatsApp or email alerts', 'Local SEO for searches in your area'],
+      featured: true,
+    },
+    {
+      name: 'Custom platform',
+      price: 'From $5,000',
+      period: 'one-time',
+      description: 'For businesses with their own processes: client portals, payments and integrations.',
+      items: ['Client portal and back-office dashboard', 'Online payments and integrations', 'Custom automations', 'Team training', 'Priority support'],
+      featured: false,
     },
   ],
+  maintenance: 'Maintenance, security and improvements: from $99 per month.',
+
+  caseStudies: [
+    {
+      ...es.caseStudies[0],
+      tag: 'Web Development · SEO',
+      title: 'Pacunato S.A.: from invisible to a leader in its industry',
+      problem: 'Pacunato S.A., an import and export company, had no digital presence at all. It was invisible to anyone searching for its services online.',
+      solution: 'We built a complete digital presence from scratch: a conversion-focused website, a full SEO strategy, email automations and a downloadable lead magnet.',
+      metrics: [
+        { prefix: '#', value: 1, suffix: '', label: 'Among companies in its sector on Google' },
+        { value: 5, suffix: '', label: 'Keywords in top positions' },
+        { value: 95, suffix: '%', label: 'GTMetrix performance (grade A)' },
+        { display: '<1s', value: 0, suffix: '', label: 'Load time' },
+      ],
+      testimonial: '"The website is excellent, it truly is. Thank you for your talent, you are a true professional. Everything is great, we all agree."',
+      linkText: 'Visit site',
+    },
+    {
+      ...es.caseStudies[1],
+      tag: 'Custom software · Django · Python',
+      title: 'ASTROGestión: an all-in-one management system that works offline',
+      problem: 'Small and mid-sized businesses track inventory, sales and expenses on paper or in loose spreadsheets, with no real view of their profitability. Where the internet is unreliable, cloud tools don’t work.',
+      solution: 'We built ASTROGestión, an all-in-one management system that centralizes the whole operation of a business and works 100% offline over the local network, with several devices working in real time.',
+      features: [
+        'Dual inventory (counter and warehouse) with weighted average cost, something basic systems don’t offer',
+        'Sales, categorized expenses, invoicing and cash closing',
+        'Reports exportable to Excel and PDF, with accounting ledgers',
+        'Multiple users with custom roles and permissions',
+        '100% offline operation: data never leaves the business',
+      ],
+      differentiator: '100% offline operation: the biggest limitation of the environment, turned into a competitive advantage.',
+      linkText: 'Discover ASTROGestión',
+    },
+  ],
+
+  projects: [
+    { ...es.projects[0], description: 'Website and custom booking management system for a vacation rental business.', tags: ['Web', 'Booking system'] },
+    { ...es.projects[1], description: 'Investment platform with payment gateways for a financial consulting firm.', tags: ['SaaS platform'], badge: 'In development' },
+    { ...es.projects[2], title: 'Digital menu', description: 'Interactive digital menu for a restaurant, available on the diner’s phone.', tags: ['Web', 'Restaurant'] },
+    { ...es.projects[3], description: 'Website with a content management system for a local company.', tags: ['Web', 'CMS'] },
+  ],
+
+  ui: {
+    nav: { about: 'About', cases: 'Case studies', projects: 'Projects', services: 'Services', packages: 'Pricing', audit: 'Free audit', contact: 'Contact' },
+    talk: "Let's talk",
+    menu: 'Menu',
+    close: 'Close',
+    aboutKicker: 'About Almanac',
+    aboutTitle: 'Technology with purpose.',
+    aboutTitle2: 'Measurable results.',
+    casesKicker: 'Case studies',
+    casesTitle: 'Real results.',
+    casesTitle2: 'Not promises.',
+    challenge: 'The challenge',
+    solution: 'The solution',
+    difference: 'What makes it different',
+    soon: 'Coming soon',
+    seeProject: 'See project',
+    projectsKicker: 'Projects',
+    projectsTitle: 'More featured work',
+    servicesKicker: 'Services',
+    servicesTitle: 'What we do',
+    servicesIntro:
+      'We work with businesses that want concrete results: more customers, less manual work and more sales. Every project starts by understanding your business, not the code.',
+    packagesKicker: 'Pricing',
+    packagesTitle: 'Choose how to start.',
+    packagesTitle2: 'Clear pricing, no surprises.',
+    packagesCta: 'I want this',
+    packagesPopular: 'Most popular',
+    auditKicker: 'Free audit',
+    auditTitle: 'Is your website losing you customers?',
+    auditText:
+      'Send us your website and within 48 hours we’ll send you a free audit: speed, Google ranking, how it looks on mobile and what is costing you customers. No strings attached.',
+    auditPoints: ['Speed and mobile', 'Google and Maps ranking', 'What it needs to sell'],
+    form: {
+      name: 'Your name',
+      business: 'Business name',
+      website: 'Your website (if you have one)',
+      email: 'Email',
+      phone: 'WhatsApp / phone',
+      need: 'What would you like to improve?',
+      send: 'Get my free audit',
+      sending: 'Sending…',
+      ok: 'Got it! We’ll get back to you within 48 hours.',
+      error: 'It couldn’t be sent. Message us on WhatsApp and we’ll take it from there.',
+      required: 'Please add at least your name and an email or phone.',
+      privacy: 'We only use your details to send you the audit.',
+    },
+    contactKicker: 'Contact',
+    contactTitle: 'Have a project',
+    contactTitle2: 'in mind?',
+    contactText: 'Tell us what your business needs. We reply fast, no strings attached.',
+    modalTitle: 'How would you like to reach us?',
+    modalText: 'We reply fast, no strings attached.',
+    emailSubject: 'Almanac website',
+  },
 }
+
+export const contenido: Record<Lang, SiteData> = { es, en }
+
+/** Compatibilidad: el contenido en español por defecto. */
+export const siteData = es
+
+export const whatsappHref = (texto: string) =>
+  `https://wa.me/${config.whatsappNumero}?text=${encodeURIComponent(texto)}`
 
 // ── Types ──────────────────────────────────────────────────────────────
 export interface Metric {

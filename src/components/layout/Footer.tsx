@@ -1,7 +1,8 @@
-import { siteData } from '../../data/content'
+import { useSite } from '../../i18n/LangContext'
 import { useContactModal } from '../../context/ContactModalContext'
 
 export function Footer() {
+  const siteData = useSite()
   const year = new Date().getFullYear()
   const { openModal } = useContactModal()
 

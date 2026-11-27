@@ -1,21 +1,33 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { siteData } from '../../data/content'
+import { useLang } from '../../i18n/LangContext'
 import { useContactModal } from '../../context/ContactModalContext'
 
-const links = [
-  { label: 'Nosotros', href: '#about' },
-  { label: 'Casos', href: '#cases' },
-  { label: 'Proyectos', href: '#projects' },
-  { label: 'Servicios', href: '#services' },
-  { label: 'Contacto', href: '#contact' },
-]
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const prevY = useRef(0)
   const { openModal } = useContactModal()
+  const { lang, setLang, site: siteData } = useLang()
+  const ui = siteData.ui
+  const links = [
+    { label: ui.nav.services, href: '#services' },
+    { label: ui.nav.cases, href: '#cases' },
+    { label: ui.nav.packages, href: '#packages' },
+    { label: ui.nav.audit, href: '#audit' },
+    { label: ui.nav.contact, href: '#contact' },
+  ]
+  const langBtn = (
+    <button
+      onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
+      className="text-xs font-semibold tracking-widest uppercase px-3 py-1.5 rounded-full"
+      style={{ border: '1px solid var(--color-border)', color: 'var(--color-muted)', background: 'transparent', cursor: 'pointer' }}
+      aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
+    >
+      {lang === 'es' ? 'EN' : 'ES'}
+    </button>
+  )
 
   useEffect(() => {
     const handler = () => {
@@ -71,6 +83,8 @@ export function Navbar() {
             ))}
           </ul>
 
+          <div className="hidden md:block">{langBtn}</div>
+
           {/* Desktop CTA */}
           <button
             onClick={openModal}
@@ -86,14 +100,16 @@ export function Navbar() {
             onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--color-accent-dim)')}
             onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--color-accent)')}
           >
-            Hablemos
+            {ui.talk}
           </button>
+
+          <div className="md:hidden ml-auto mr-3">{langBtn}</div>
 
           {/* Hamburger */}
           <button
             className="md:hidden flex flex-col justify-center items-center gap-1.5 w-8 h-8"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Menú"
+            aria-label={ui.menu}
           >
             <span
               className="block w-5 h-px transition-all duration-300 origin-center"
@@ -159,7 +175,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
             >
-              Hablemos
+              {ui.talk}
             </motion.button>
           </motion.div>
         )}

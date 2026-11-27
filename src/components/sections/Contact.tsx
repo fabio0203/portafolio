@@ -1,8 +1,10 @@
 import { SectionReveal } from '../ui/SectionReveal'
-import { siteData } from '../../data/content'
+import { useSite } from '../../i18n/LangContext'
 import { useContactModal } from '../../context/ContactModalContext'
 
 export function Contact() {
+  const siteData = useSite()
+  const ui = siteData.ui
   const { openModal } = useContactModal()
 
   return (
@@ -28,7 +30,7 @@ export function Contact() {
             style={{ color: 'var(--color-accent)' }}
           >
             <span className="w-6 h-px" style={{ background: 'var(--color-accent)' }} />
-            Contacto
+            {ui.contactKicker}
             <span className="w-6 h-px" style={{ background: 'var(--color-accent)' }} />
           </span>
         </SectionReveal>
@@ -43,8 +45,8 @@ export function Contact() {
               color: 'var(--color-text)',
             }}
           >
-            ¿Tienes un proyecto{' '}
-            <span style={{ color: 'var(--color-accent)' }}>en mente?</span>
+            {ui.contactTitle}{' '}
+            <span style={{ color: 'var(--color-accent)' }}>{ui.contactTitle2}</span>
           </h2>
         </SectionReveal>
 
@@ -53,7 +55,7 @@ export function Contact() {
             className="text-lg leading-relaxed max-w-xl mx-auto mb-14"
             style={{ color: 'var(--color-muted)' }}
           >
-            Cuéntanos qué necesita tu negocio. Respondemos rápido y sin compromiso.
+            {ui.contactText}
           </p>
         </SectionReveal>
 
@@ -80,7 +82,7 @@ export function Contact() {
                 e.currentTarget.style.transform = 'translateY(0)'
               }}
             >
-              Hablemos
+              {ui.talk}
               <span className="transition-transform duration-300 group-hover:translate-x-1">↗</span>
             </button>
           </div>

@@ -4,10 +4,12 @@ import { SectionReveal } from '../ui/SectionReveal'
 import { CountUp } from '../ui/CountUp'
 import { Tag } from '../ui/Tag'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
-import { siteData, type CaseStudy } from '../../data/content'
+import { type CaseStudy } from '../../data/content'
+import { useSite } from '../../i18n/LangContext'
 import { assetUrl } from '../../lib/assetUrl'
 
 function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
+  const ui = useSite().ui
   const imageRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
   const isEven = index % 2 === 0
@@ -76,7 +78,7 @@ function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
                 className="text-xs font-semibold tracking-widest uppercase mb-2"
                 style={{ color: 'var(--color-accent)', fontFamily: 'var(--font-display)' }}
               >
-                El reto
+                {ui.challenge}
               </p>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
                 {cs.problem}
@@ -87,7 +89,7 @@ function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
                 className="text-xs font-semibold tracking-widest uppercase mb-2"
                 style={{ color: 'var(--color-accent)', fontFamily: 'var(--font-display)' }}
               >
-                La solución
+                {ui.solution}
               </p>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
                 {cs.solution}
@@ -104,7 +106,7 @@ function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
                 className="text-xs font-semibold tracking-widest uppercase mb-1"
                 style={{ color: 'var(--color-accent)', fontFamily: 'var(--font-display)' }}
               >
-                Lo que lo hace diferente
+                {ui.difference}
               </p>
               <ul className="flex flex-col gap-2">
                 {cs.features.map((feat, i) => (
@@ -185,7 +187,7 @@ function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
               onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = '#fff')}
               onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--color-accent)')}
             >
-              {cs.linkText ?? 'Ver proyecto'} →
+              {cs.linkText ?? ui.seeProject} →
             </a>
           </SectionReveal>
         )}
@@ -209,7 +211,7 @@ function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
               <span style={{ color: 'var(--color-accent)', fontSize: '1.25rem' }}>◈</span>
             </div>
             <span className="text-xs uppercase tracking-widest" style={{ color: 'var(--color-border)' }}>
-              Próximamente
+              {ui.soon}
             </span>
           </div>
           {/* Imagen encima del placeholder */}
@@ -236,6 +238,8 @@ function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
 }
 
 export function CaseStudies() {
+  const siteData = useSite()
+  const ui = siteData.ui
   return (
     <section id="cases" className="py-16 md:py-24 px-6 md:px-12 max-w-7xl mx-auto">
       <div className="mb-4">
@@ -245,7 +249,7 @@ export function CaseStudies() {
             style={{ color: 'var(--color-accent)' }}
           >
             <span className="w-6 h-px" style={{ background: 'var(--color-accent)' }} />
-            Casos de estudio
+            {ui.casesKicker}
           </span>
         </SectionReveal>
         <SectionReveal delay={0.1}>
@@ -258,8 +262,8 @@ export function CaseStudies() {
               color: 'var(--color-text)',
             }}
           >
-            Resultados reales.{' '}
-            <span style={{ color: 'var(--color-muted)' }}>No promesas.</span>
+            {ui.casesTitle}{' '}
+            <span style={{ color: 'var(--color-muted)' }}>{ui.casesTitle2}</span>
           </h2>
         </SectionReveal>
       </div>

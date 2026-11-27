@@ -1,13 +1,17 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useContactModal } from '../../context/ContactModalContext'
-import { siteData } from '../../data/content'
+import { whatsappHref } from '../../data/content'
+import { useSite } from '../../i18n/LangContext'
+import { registrarEvento } from '../../lib/track'
 
-const WA_HREF = `https://wa.me/5356501045?text=${encodeURIComponent('Hola vengo desde la web de Almanac para conocer mas sobre sus servicios')}`
-const EMAIL_HREF = `https://mail.google.com/mail/?view=cm&fs=1&to=${siteData.email}&su=${encodeURIComponent('Web de Almanac')}`
 
 export function ContactModal() {
   const { open, closeModal } = useContactModal()
+  const siteData = useSite()
+  const ui = siteData.ui
+  const WA_HREF = whatsappHref(siteData.whatsappTexto)
+  const EMAIL_HREF = `https://mail.google.com/mail/?view=cm&fs=1&to=${siteData.email}&su=${encodeURIComponent(ui.emailSubject)}`
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeModal() }
@@ -54,7 +58,7 @@ export function ContactModal() {
               {/* Close button */}
               <button
                 onClick={closeModal}
-                aria-label="Cerrar"
+                aria-label={ui.close}
                 className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-xs transition-colors duration-200"
                 style={{ color: 'var(--color-muted)', border: '1px solid var(--color-border)' }}
                 onMouseEnter={(e) => {
@@ -75,7 +79,7 @@ export function ContactModal() {
                   className="text-xs font-medium tracking-[0.2em] uppercase"
                   style={{ color: 'var(--color-accent)' }}
                 >
-                  Contacto
+                  {ui.contactKicker}
                 </span>
                 <h3
                   className="mt-2 leading-tight"
@@ -86,10 +90,10 @@ export function ContactModal() {
                     color: 'var(--color-text)',
                   }}
                 >
-                  ¿Cómo prefiere contactarnos?
+                  {ui.modalTitle}
                 </h3>
                 <p className="mt-1 text-sm" style={{ color: 'var(--color-muted)' }}>
-                  Respondemos rápido y sin compromiso.
+                  {ui.modalText}
                 </p>
               </div>
 
@@ -98,7 +102,7 @@ export function ContactModal() {
                 href={WA_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={closeModal}
+                onClick={() => { registrarEvento('clic_whatsapp', 'modal'); closeModal() }}
                 className="flex items-center gap-4 p-4 rounded-xl transition-all duration-200"
                 style={{
                   background: 'var(--color-surface-2)',
@@ -144,7 +148,7 @@ export function ContactModal() {
                 href={EMAIL_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setTimeout(closeModal, 200)}
+                onClick={() => { registrarEvento('clic_correo', 'modal'); setTimeout(closeModal, 200) }}
                 className="flex items-center gap-4 p-4 rounded-xl transition-all duration-200"
                 style={{
                   background: 'var(--color-surface-2)',
