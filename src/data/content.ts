@@ -4,8 +4,8 @@
 // ── Ajustes generales ────────────────────────────────────────────────
 export const config = {
   // WhatsApp de Panamá: solo dígitos, con prefijo de país (507…)
-  whatsappNumero: '507XXXXXXXX', // TODO: pon aquí la línea de Panamá
-  whatsappVisible: '+507 XXXX-XXXX', // TODO: cómo se muestra en la web
+  whatsappNumero: '50769469760',
+  whatsappVisible: '+507 6946-9760',
   email: 'almanac.dev.tech@gmail.com',
   // URL de la aplicación web de Apps Script (la misma del panel de Alfred).
   // Vacía = la web funciona igual, pero no mide visitas ni guarda solicitudes.
