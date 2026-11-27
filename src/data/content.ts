@@ -9,7 +9,7 @@ export const config = {
   email: 'almanac.dev.tech@gmail.com',
   // URL de la aplicación web de Apps Script (la misma del panel de Alfred).
   // Vacía = la web funciona igual, pero no mide visitas ni guarda solicitudes.
-  apiWeb: '',
+  apiWeb: 'https://script.google.com/macros/s/AKfycbxU1TfGjob_7YWdADHcXWi0UWn-Mr4h4NYSBE8QPW9oInfJn11AS0OvWwl-B6www20/exec',
   // Mostrar los precios "desde" en la sección de paquetes
   mostrarPrecios: false,
 }
