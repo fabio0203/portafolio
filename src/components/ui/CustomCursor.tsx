@@ -90,7 +90,7 @@ export function CustomCursor() {
           width: 36,
           height: 36,
           borderRadius: '50%',
-          border: '1px solid rgba(201,240,77,0.5)',
+          border: '1px solid rgba(212,175,55,0.5)',
           marginLeft: -18,
           marginTop: -18,
           willChange: 'transform',

@@ -11,7 +11,7 @@ export const config = {
   // Vacía = la web funciona igual, pero no mide visitas ni guarda solicitudes.
   apiWeb: '',
   // Mostrar los precios "desde" en la sección de paquetes
-  mostrarPrecios: true,
+  mostrarPrecios: false,
 }
 
 export type Lang = 'es' | 'en'
@@ -111,7 +111,7 @@ const es = {
       featured: false,
     },
   ],
-  maintenance: 'Mantenimiento, seguridad y mejoras: desde $99 al mes.',
+  maintenance: 'Todos los planes pueden incluir mantenimiento, seguridad y mejoras cada mes.',
 
   // ── Casos de estudio ──────────────────────────────────────────────
   caseStudies: [
@@ -222,8 +222,8 @@ const es = {
       'Trabajamos con negocios que quieren resultados concretos: más clientes, menos trabajo manual y más ventas. Cada proyecto empieza entendiendo tu negocio, no el código.',
     packagesKicker: 'Paquetes',
     packagesTitle: 'Elige cómo empezar.',
-    packagesTitle2: 'Precio claro, sin sorpresas.',
-    packagesCta: 'Lo quiero',
+    packagesTitle2: 'Presupuesto a tu medida, sin sorpresas.',
+    packagesCta: 'Pedir presupuesto',
     packagesPopular: 'El más pedido',
     auditKicker: 'Auditoría gratis',
     auditTitle: '¿Tu web te está haciendo perder clientes?',
@@ -309,7 +309,7 @@ const en: SiteData = {
       featured: false,
     },
   ],
-  maintenance: 'Maintenance, security and improvements: from $99 per month.',
+  maintenance: 'Every plan can include monthly maintenance, security and improvements.',
 
   caseStudies: [
     {
@@ -376,8 +376,8 @@ const en: SiteData = {
       'We work with businesses that want concrete results: more customers, less manual work and more sales. Every project starts by understanding your business, not the code.',
     packagesKicker: 'Pricing',
     packagesTitle: 'Choose how to start.',
-    packagesTitle2: 'Clear pricing, no surprises.',
-    packagesCta: 'I want this',
+    packagesTitle2: 'A quote tailored to you, no surprises.',
+    packagesCta: 'Get a quote',
     packagesPopular: 'Most popular',
     auditKicker: 'Free audit',
     auditTitle: 'Is your website losing you customers?',

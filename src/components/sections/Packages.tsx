@@ -38,7 +38,7 @@ export function Packages() {
             <div
               className="relative h-full flex flex-col gap-5 p-7 rounded-2xl"
               style={{
-                background: p.featured ? 'rgba(201,240,77,0.05)' : 'var(--color-surface)',
+                background: p.featured ? 'rgba(212,175,55,0.05)' : 'var(--color-surface)',
                 border: `1px solid ${p.featured ? 'var(--color-accent)' : 'var(--color-border)'}`,
               }}
             >

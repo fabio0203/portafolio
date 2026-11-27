@@ -87,7 +87,7 @@ export function Audit() {
               <li key={p} className="flex items-center gap-3 text-sm" style={{ color: 'var(--color-text)' }}>
                 <span
                   className="w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0"
-                  style={{ background: 'rgba(201,240,77,0.12)', color: 'var(--color-accent)' }}
+                  style={{ background: 'rgba(212,175,55,0.12)', color: 'var(--color-accent)' }}
                 >
                   ✓
                 </span>

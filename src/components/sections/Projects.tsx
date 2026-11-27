@@ -59,9 +59,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <span
               className="px-3 py-1 text-xs font-semibold rounded-full"
               style={{
-                background: 'rgba(201,240,77,0.12)',
+                background: 'rgba(212,175,55,0.12)',
                 color: 'var(--color-accent)',
-                border: '1px solid rgba(201,240,77,0.3)',
+                border: '1px solid rgba(212,175,55,0.3)',
                 fontFamily: 'var(--font-display)',
               }}
             >

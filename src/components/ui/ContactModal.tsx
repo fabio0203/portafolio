@@ -111,7 +111,7 @@ export function ContactModal() {
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = 'var(--color-accent)'
-                  e.currentTarget.style.background = 'rgba(201,240,77,0.04)'
+                  e.currentTarget.style.background = 'rgba(212,175,55,0.04)'
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.borderColor = 'var(--color-border)'
@@ -121,8 +121,8 @@ export function ContactModal() {
                 <div
                   className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-base"
                   style={{
-                    background: 'rgba(201,240,77,0.1)',
-                    border: '1px solid rgba(201,240,77,0.25)',
+                    background: 'rgba(212,175,55,0.1)',
+                    border: '1px solid rgba(212,175,55,0.25)',
                   }}
                 >
                   💬

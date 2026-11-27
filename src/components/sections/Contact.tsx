@@ -18,7 +18,7 @@ export function Contact() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 80%, rgba(201,240,77,0.06) 0%, transparent 65%)',
+            'radial-gradient(ellipse at 50% 80%, rgba(212,175,55,0.06) 0%, transparent 65%)',
         }}
         aria-hidden
       />

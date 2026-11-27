@@ -8,8 +8,8 @@
   --color-border:      #242424;
   --color-text:        #f0ede8;
   --color-muted:       #6b6b6b;
-  --color-accent:      #c9f04d;
-  --color-accent-dim:  #a8cc3a;
+  --color-accent:      #D4AF37;
+  --color-accent-dim:  #b8952a;
 
   --font-display: 'Syne', sans-serif;
   --font-body:    'Inter', sans-serif;
@@ -44,7 +44,7 @@ body { margin: 0; overflow-x: hidden; }
 
 .hero-gradient {
   background:
-    radial-gradient(ellipse at 20% 50%, rgba(201,240,77,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 50%, rgba(212,175,55,0.07) 0%, transparent 60%),
     radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.03) 0%, transparent 50%),
     var(--color-bg);
   background-size: 200% 200%;

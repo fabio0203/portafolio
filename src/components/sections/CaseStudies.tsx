@@ -228,8 +228,8 @@ function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background: isEven
-              ? 'linear-gradient(135deg, rgba(201,240,77,0.05) 0%, transparent 60%)'
-              : 'linear-gradient(225deg, rgba(201,240,77,0.05) 0%, transparent 60%)',
+              ? 'linear-gradient(135deg, rgba(212,175,55,0.05) 0%, transparent 60%)'
+              : 'linear-gradient(225deg, rgba(212,175,55,0.05) 0%, transparent 60%)',
           }}
         />
       </div>
