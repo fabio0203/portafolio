@@ -21,6 +21,13 @@ export default function App() {
   const reduced = useReducedMotion()
   useLenis(reduced)
   useEffect(() => registrarVisita(), [])
+  // Enlaces con #seccion (p. ej. #audit desde la bio de Instagram): baja a la sección al cargar
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (!id) return
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 900)
+    return () => window.clearTimeout(t)
+  }, [])
 
   return (
     <LangProvider>
