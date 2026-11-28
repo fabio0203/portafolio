@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLang } from '../../i18n/LangContext'
 import { useContactModal } from '../../context/ContactModalContext'
+import { navegar } from '../../lib/rutas'
+import { textosTienda } from '../../data/productos'
 
 
 export function Navbar() {
@@ -13,6 +15,7 @@ export function Navbar() {
   const ui = siteData.ui
   const links = [
     { label: ui.nav.services, href: '#services' },
+    { label: textosTienda[lang].nav, href: '/productos' },
     { label: ui.nav.cases, href: '#cases' },
     { label: ui.nav.packages, href: '#packages' },
     { label: ui.nav.audit, href: '#audit' },
@@ -41,8 +44,10 @@ export function Navbar() {
   const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
     setOpen(false)
+    if (href.startsWith('/')) return navegar(href)
     const target = document.querySelector(href)
-    target?.scrollIntoView({ behavior: 'smooth' })
+    if (target) target.scrollIntoView({ behavior: 'smooth' })
+    else navegar('/' + href)
   }
 
   return (
@@ -58,7 +63,8 @@ export function Navbar() {
         <nav className="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
           {/* Logo — TODO: reemplaza el texto por el logo SVG de Almanac cuando esté listo */}
           <a
-            href="#"
+            href="/"
+            onClick={(e) => { e.preventDefault(); navegar('/') }}
             className="font-semibold text-sm tracking-widest uppercase"
             style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text)' }}
           >

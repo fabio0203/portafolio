@@ -16,8 +16,13 @@ import { Packages } from './components/sections/Packages'
 import { Audit } from './components/sections/Audit'
 import { LangProvider } from './i18n/LangContext'
 import { registrarVisita } from './lib/track'
+import { useRuta } from './lib/rutas'
+import { Productos, PaginaProducto, Gracias } from './paginas/Tienda'
+import { ORDEN } from './data/productos'
+import type { ProductoId } from './data/precios'
 
 export default function App() {
+  const ruta = useRuta()
   const reduced = useReducedMotion()
   useLenis(reduced)
   useEffect(() => registrarVisita(), [])
@@ -34,19 +39,29 @@ export default function App() {
     <ContactModalProvider>
       <CustomCursor />
       <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <CaseStudies />
-        <Projects />
-        <Services />
-        <Packages />
-        <Audit />
-        <Contact />
-      </main>
+      <main key={ruta}>{pagina(ruta)}</main>
       <Footer />
       <ContactModal />
     </ContactModalProvider>
     </LangProvider>
+  )
+}
+
+function pagina(ruta: string) {
+  if (ruta === '/productos') return <Productos />
+  const m = ruta.match(/^\/productos\/([a-z0-9-]+)$/)
+  if (m && (ORDEN as string[]).includes(m[1])) return <PaginaProducto id={m[1] as ProductoId} />
+  if (ruta === '/gracias') return <Gracias />
+  return (
+    <>
+      <Hero />
+      <About />
+      <CaseStudies />
+      <Projects />
+      <Services />
+      <Packages />
+      <Audit />
+      <Contact />
+    </>
   )
 }
