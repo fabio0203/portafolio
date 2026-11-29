@@ -18,6 +18,7 @@ import { LangProvider } from './i18n/LangContext'
 import { registrarVisita } from './lib/track'
 import { useRuta } from './lib/rutas'
 import { Productos, PaginaProducto, Gracias } from './paginas/Tienda'
+import { Privacidad } from './paginas/Privacidad'
 import { ORDEN } from './data/productos'
 import type { ProductoId } from './data/precios'
 
@@ -52,6 +53,7 @@ function pagina(ruta: string) {
   const m = ruta.match(/^\/productos\/([a-z0-9-]+)$/)
   if (m && (ORDEN as string[]).includes(m[1])) return <PaginaProducto id={m[1] as ProductoId} />
   if (ruta === '/gracias') return <Gracias />
+  if (ruta === '/privacidad') return <Privacidad />
   return (
     <>
       <Hero />
