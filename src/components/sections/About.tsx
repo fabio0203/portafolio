@@ -1,6 +1,6 @@
 import { SectionReveal } from '../ui/SectionReveal'
 import { useSite } from '../../i18n/LangContext'
-import { assetUrl } from '../../lib/assetUrl'
+import { Carrusel } from '../ui/Carrusel'
 
 export function About() {
   const siteData = useSite()
@@ -11,38 +11,11 @@ export function About() {
 
         {/* Image / founder column */}
         <SectionReveal direction="left">
-          <div
-            className="relative aspect-4/5 rounded-2xl overflow-hidden"
-            style={{ background: 'var(--color-surface-2)' }}
-          >
-            {/* Placeholder detrás — visible solo si la imagen no carga */}
-            <div
-              className="absolute inset-0 z-0 flex flex-col items-center justify-center gap-4"
-              style={{ background: 'var(--color-surface-2)' }}
-            >
-              <div
-                className="w-16 h-16 rounded-full flex items-center justify-center"
-                style={{ border: '1px solid var(--color-border)' }}
-              >
-                <span style={{ color: 'var(--color-accent)', fontSize: '1.5rem' }}>A</span>
-              </div>
-              <span className="text-xs uppercase tracking-widest" style={{ color: 'var(--color-border)' }}>
-                Almanac
-              </span>
-            </div>
-            {/* Imagen encima del placeholder */}
-            <img
-              src={assetUrl(siteData.aboutPhoto)}
-              alt={siteData.name}
-              className="relative z-10 w-full h-full object-cover"
-              loading="lazy"
-              onError={(e) => {
-                (e.target as HTMLImageElement).style.display = 'none'
-              }}
-            />
+          <div className="relative rounded-2xl overflow-hidden" style={{ border: '1px solid var(--color-border)' }}>
+            <Carrusel fotos={siteData.aboutPhotos} proporcion="4/5" arriba={false} />
             {/* Accent corner decoration */}
             <div
-              className="absolute bottom-0 left-0 w-24 h-24 rounded-tr-2xl"
+              className="absolute bottom-0 left-0 w-24 h-24 rounded-tr-2xl pointer-events-none"
               style={{ background: 'var(--color-accent)', opacity: 0.15 }}
             />
           </div>

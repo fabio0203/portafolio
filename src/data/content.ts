@@ -36,7 +36,12 @@ const es = {
     'Trabajamos de cerca con cada cliente: entendemos su negocio antes de escribir una sola línea de código y entregamos soluciones rápidas, sólidas y pensadas para crecer con él. Nuestro trabajo se mide en resultados.',
     'Detrás de Almanac está Fabio Turiño Rodríguez, ingeniero de software especializado en desarrollo web y sistemas de gestión, con proyectos entregados para empresas de distintos países. Cada proyecto refleja un compromiso directo con la calidad y el resultado.',
   ],
-  aboutPhoto: '/logo-almanac.png',
+  aboutPhotos: [
+    { src: '/sobre/codigo.webp', alt: 'Editor de código con la función de reservas de un sistema' },
+    { src: '/sobre/analiticas.webp', alt: 'Panel de analíticas con visitas, clientes y ventas' },
+    { src: '/sobre/movil.webp', alt: 'Móvil con la web de un negocio y su botón de reserva' },
+    { src: '/sobre/conexiones.webp', alt: 'Almanac en el centro conectando web, Google, WhatsApp, pagos, reservas y clientes' },
+  ],
 
   // ── Servicios ─────────────────────────────────────────────────────
   services: [
@@ -268,7 +273,12 @@ const en: SiteData = {
     'We work closely with every client: we understand the business before writing a single line of code, and we deliver fast, solid solutions built to grow with it. Our work is measured in results.',
     'Behind Almanac is Fabio Turiño Rodríguez, a software engineer specialized in web development and management systems, with projects delivered for companies in several countries. Every project reflects a direct commitment to quality and results.',
   ],
-  aboutPhoto: '/logo-almanac.png',
+  aboutPhotos: [
+    { src: '/sobre/codigo.webp', alt: 'Code editor showing a booking function' },
+    { src: '/sobre/analiticas.webp', alt: 'Analytics dashboard with visits, customers and sales' },
+    { src: '/sobre/movil.webp', alt: 'Phone showing a business website with a booking button' },
+    { src: '/sobre/conexiones.webp', alt: 'Almanac connecting website, Google, WhatsApp, payments, bookings and customers' },
+  ],
 
   services: [
     { icon: '⬡', title: 'Websites that sell', description: 'Fast, modern sites built to turn visitors into customers: bookings, quotes or orders right from their phone.' },
