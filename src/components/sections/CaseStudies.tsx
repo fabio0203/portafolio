@@ -7,6 +7,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { type CaseStudy } from '../../data/content'
 import { useSite } from '../../i18n/LangContext'
 import { assetUrl } from '../../lib/assetUrl'
+import { Carrusel } from '../ui/Carrusel'
 
 function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
   const ui = useSite().ui
@@ -194,27 +195,19 @@ function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
       </div>
 
       {/* ── Image side ── */}
+      {cs.images && cs.images.length > 0 ? (
+        <div
+          className={`relative overflow-hidden rounded-2xl ${isEven ? 'md:order-2' : 'md:order-1'}`}
+          style={{ border: '1px solid var(--color-border)' }}
+        >
+          <Carrusel fotos={cs.images.map((src, k) => ({ src, alt: `${cs.title} — captura ${k + 1}` }))} proporcion="16/10" />
+        </div>
+      ) : (
       <div
         className={`relative overflow-hidden rounded-2xl ${isEven ? 'md:order-2' : 'md:order-1'}`}
         style={{ background: 'var(--color-surface-2)', aspectRatio: '4/3' }}
       >
         <div ref={imageRef} className="absolute inset-[-15%] w-[130%] h-[130%]">
-          {/* Placeholder detrás */}
-          <div
-            className="absolute inset-0 z-0 flex flex-col items-center justify-center gap-3"
-            style={{ background: 'var(--color-surface-2)' }}
-          >
-            <div
-              className="w-12 h-12 rounded-full flex items-center justify-center"
-              style={{ border: '1px solid var(--color-border)' }}
-            >
-              <span style={{ color: 'var(--color-accent)', fontSize: '1.25rem' }}>◈</span>
-            </div>
-            <span className="text-xs uppercase tracking-widest" style={{ color: 'var(--color-border)' }}>
-              {ui.soon}
-            </span>
-          </div>
-          {/* Imagen encima del placeholder */}
           <img
             src={assetUrl(cs.image)}
             alt={cs.title}
@@ -223,16 +216,8 @@ function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
             onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
           />
         </div>
-        {/* Gradient overlay */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: isEven
-              ? 'linear-gradient(135deg, rgba(212,175,55,0.05) 0%, transparent 60%)'
-              : 'linear-gradient(225deg, rgba(212,175,55,0.05) 0%, transparent 60%)',
-          }}
-        />
       </div>
+      )}
     </article>
   )
 }

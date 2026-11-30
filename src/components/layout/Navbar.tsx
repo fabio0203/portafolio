@@ -61,13 +61,14 @@ export function Navbar() {
         }}
       >
         <nav className="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-          {/* Logo — TODO: reemplaza el texto por el logo SVG de Almanac cuando esté listo */}
+          {/* Logo */}
           <a
             href="/"
             onClick={(e) => { e.preventDefault(); navegar('/') }}
-            className="font-semibold text-sm tracking-widest uppercase"
+            className="flex items-center gap-2.5 font-semibold text-sm tracking-widest uppercase"
             style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text)' }}
           >
+            <img src="/logo-almanac.webp" alt="" width={39} height={32} style={{ height: 32, width: 'auto' }} />
             {siteData.name}
           </a>
 

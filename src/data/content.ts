@@ -20,7 +20,7 @@ const es = {
   // ── Marca ─────────────────────────────────────────────────────────
   name: 'Almanac',
   title: 'Webs y sistemas para negocios',
-  heroHeadline: 'Tu negocio, abierto y vendiendo las 24 horas.',
+  heroHeadline: 'Tu negocio, bien posicionado.',
   heroSubtitle:
     'Hacemos webs que atraen clientes, sistemas que trabajan solos (reservas, presupuestos, pagos, clientes) y te ponemos primero en Google. Tú atiendes el negocio; el sistema hace el resto.',
   heroCta: 'Auditoría gratis de mi web',
@@ -134,29 +134,28 @@ const es = {
       link: 'https://pacunato.com',
       linkText: 'Ver sitio',
       image: '/pacunato.png',
+      images: ['/pacunato.png', '/proyectos/pacunato-servicios.webp', '/proyectos/pacunato-cotizacion.webp', '/proyectos/pacunato-nosotros.webp'],
       tags: ['HTML/CSS', 'SEO', 'Email Marketing'],
     },
     {
       id: 'case-02',
-      tag: 'Software a medida · Django · Python',
-      title: 'ASTROGestión: sistema de gestión integral que funciona sin internet',
+      tag: 'Software a medida',
+      title: 'Cubanexuss: de una idea a una plataforma en producción',
       problem:
-        'Los pequeños y medianos negocios manejan su inventario, ventas y gastos en papel o en hojas de cálculo sueltas, sin visibilidad real de su rentabilidad. Donde internet es inestable, las soluciones en la nube no sirven.',
+        'Plataforma de inversión con pasarelas de pago para una firma de consultoría financiera. Había que convertir la idea en un producto real, listo para recibir usuarios y cobrar.',
       solution:
-        'Desarrollamos ASTROGestión, un sistema de gestión integral que centraliza toda la operación de un negocio y funciona 100% sin conexión, sobre la propia red local, con varios dispositivos trabajando en tiempo real.',
+        'Plataforma SaaS que conecta proyectos y negocios en Cuba con inversionistas y con la diáspora. Registro por perfiles (quien tiene un proyecto y quien quiere invertir), suscripciones, oportunidades de inversión, normativas clasificadas y paneles de administración y de consultores.',
       features: [
-        'Inventario dual (mostrador y almacén) con costo promedio ponderado, algo que los sistemas básicos no ofrecen',
-        'Ventas, gastos categorizados, facturación y cierre de caja',
-        'Reportes exportables a Excel y PDF, con submayor contable',
-        'Múltiples usuarios con roles y permisos personalizados',
-        'Operación 100% offline: los datos nunca salen del negocio',
+        'Registro por perfil de promotor o inversionista',
+        'Acceso por suscripción',
+        'Oportunidades y normativas organizadas',
+        'Paneles de administración y de consultores',
       ],
-      differentiator:
-        'Operación 100% offline: la mayor limitación del entorno, convertida en ventaja competitiva. Los datos nunca salen del negocio.',
-      link: 'https://fabio0203.github.io/almanac/',
-      linkText: 'Conocer ASTROGestión',
-      image: '/astrogestion.png',
-      tags: ['Django', 'Python', 'SQLite / PostgreSQL'],
+      link: 'https://cubanexuss.com',
+      linkText: 'Ver cubanexuss.com',
+      image: '/proyectos/cubanexuss-inicio.webp',
+      images: ['/proyectos/cubanexuss-inicio.webp', '/proyectos/cubanexuss-inicio-sesion.webp'],
+      tags: ['Plataforma SaaS', 'Suscripciones', 'Paneles de gestión'],
     },
   ] as CaseStudy[],
 
@@ -167,17 +166,9 @@ const es = {
       description:
         'Sitio web y sistema propio de gestión de reservas para un negocio de alquiler turístico.',
       image: '/casa-jayfe.png',
+      images: ['/casa-jayfe.png', '/proyectos/casa-jayfe-reservas.webp', '/proyectos/casa-jayfe-panel.webp', '/proyectos/casa-jayfe-calendario.webp'],
       tags: ['Web', 'Sistema de reservas'],
       href: null,
-    },
-    {
-      title: 'CubaNexus',
-      description:
-        'Plataforma de inversión con pasarelas de pago para una firma de consultoría financiera.',
-      image: '/cubanexus.png',
-      tags: ['Plataforma SaaS'],
-      href: null,
-      badge: 'En desarrollo',
     },
     {
       title: 'Menú digital',
@@ -216,6 +207,9 @@ const es = {
     seeProject: 'Ver proyecto',
     projectsKicker: 'Proyectos',
     projectsTitle: 'Más trabajo destacado',
+    productosTitulo: 'Nuestros productos',
+    productosSub: 'Sistemas de gestión listos para usar, hechos por Almanac.',
+    productosBoton: 'Quiero ver este sistema en detalle',
     servicesKicker: 'Servicios',
     servicesTitle: 'Qué hacemos',
     servicesIntro:
@@ -259,7 +253,7 @@ export type SiteData = typeof es
 const en: SiteData = {
   name: 'Almanac',
   title: 'Websites and systems for businesses',
-  heroHeadline: 'Your business, open and selling 24/7.',
+  heroHeadline: 'Your business, ranking at the top.',
   heroSubtitle:
     'We build websites that bring in customers, systems that run on their own (bookings, quotes, payments, clients) and we get you to the top of Google. You run the business; the system does the rest.',
   heroCta: 'Free website audit',
@@ -329,27 +323,25 @@ const en: SiteData = {
     },
     {
       ...es.caseStudies[1],
-      tag: 'Custom software · Django · Python',
-      title: 'ASTROGestión: an all-in-one management system that works offline',
-      problem: 'Small and mid-sized businesses track inventory, sales and expenses on paper or in loose spreadsheets, with no real view of their profitability. Where the internet is unreliable, cloud tools don’t work.',
-      solution: 'We built ASTROGestión, an all-in-one management system that centralizes the whole operation of a business and works 100% offline over the local network, with several devices working in real time.',
+      tag: 'Custom software',
+      title: 'Cubanexuss: from an idea to a platform in production',
+      problem: 'An investment platform with payment gateways for a financial consulting firm. The idea had to become a real product, ready to take users and payments.',
+      solution: 'A SaaS platform that connects projects and businesses in Cuba with investors and the diaspora. Sign-up by profile (project owners and investors), subscriptions, investment opportunities, classified regulations, and admin and consultant dashboards.',
       features: [
-        'Dual inventory (counter and warehouse) with weighted average cost, something basic systems don’t offer',
-        'Sales, categorized expenses, invoicing and cash closing',
-        'Reports exportable to Excel and PDF, with accounting ledgers',
-        'Multiple users with custom roles and permissions',
-        '100% offline operation: data never leaves the business',
+        'Sign-up as project owner or investor',
+        'Subscription access',
+        'Organized opportunities and regulations',
+        'Admin and consultant dashboards',
       ],
-      differentiator: '100% offline operation: the biggest limitation of the environment, turned into a competitive advantage.',
-      linkText: 'Discover ASTROGestión',
+      linkText: 'Visit cubanexuss.com',
+      tags: ['SaaS platform', 'Subscriptions', 'Dashboards'],
     },
   ],
 
   projects: [
     { ...es.projects[0], description: 'Website and custom booking management system for a vacation rental business.', tags: ['Web', 'Booking system'] },
-    { ...es.projects[1], description: 'Investment platform with payment gateways for a financial consulting firm.', tags: ['SaaS platform'], badge: 'In development' },
-    { ...es.projects[2], title: 'Digital menu', description: 'Interactive digital menu for a restaurant, available on the diner’s phone.', tags: ['Web', 'Restaurant'] },
-    { ...es.projects[3], description: 'Website with a content management system for a local company.', tags: ['Web', 'CMS'] },
+    { ...es.projects[1], title: 'Digital menu', description: 'Interactive digital menu for a restaurant, available on the diner’s phone.', tags: ['Web', 'Restaurant'] },
+    { ...es.projects[2], description: 'Website with a content management system for a local company.', tags: ['Web', 'CMS'] },
   ],
 
   ui: {
@@ -370,6 +362,9 @@ const en: SiteData = {
     seeProject: 'See project',
     projectsKicker: 'Projects',
     projectsTitle: 'More featured work',
+    productosTitulo: 'Our products',
+    productosSub: 'Ready-to-use management systems, built by Almanac.',
+    productosBoton: 'I want to see this system in detail',
     servicesKicker: 'Services',
     servicesTitle: 'What we do',
     servicesIntro:
@@ -438,6 +433,7 @@ export interface CaseStudy {
   link?: string
   linkText?: string
   image: string
+  images?: string[]
   tags: readonly string[]
 }
 
@@ -445,6 +441,7 @@ export interface Project {
   title: string
   description: string
   image: string
+  images?: string[]
   tags: string[]
   href: string | null
   badge?: string

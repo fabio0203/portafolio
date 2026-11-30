@@ -19,6 +19,7 @@ import { registrarVisita } from './lib/track'
 import { useRuta } from './lib/rutas'
 import { Productos, PaginaProducto, Gracias } from './paginas/Tienda'
 import { Privacidad } from './paginas/Privacidad'
+import { NuestrosProductos } from './components/sections/NuestrosProductos'
 import { ORDEN } from './data/productos'
 import type { ProductoId } from './data/precios'
 
@@ -60,6 +61,7 @@ function pagina(ruta: string) {
       <About />
       <CaseStudies />
       <Projects />
+      <NuestrosProductos />
       <Services />
       <Packages />
       <Audit />

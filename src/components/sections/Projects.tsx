@@ -5,6 +5,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { type Project } from '../../data/content'
 import { useSite } from '../../i18n/LangContext'
 import { assetUrl } from '../../lib/assetUrl'
+import { Carrusel } from '../ui/Carrusel'
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ui = useSite().ui
@@ -16,8 +17,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       {/* Image */}
       <div
         className="relative overflow-hidden"
-        style={{ aspectRatio: '16/9', background: 'var(--color-surface-2)' }}
+        style={{ aspectRatio: '16/10', background: 'var(--color-surface-2)' }}
       >
+        {project.images && project.images.length > 1 ? (
+          <Carrusel className="!absolute inset-0 z-10" fotos={project.images.map((src, k) => ({ src, alt: `${project.title} — captura ${k + 1}` }))} proporcion="16/10" />
+        ) : null}
         {/* Placeholder detrás */}
         <div
           className="absolute inset-0 z-0 flex flex-col items-center justify-center gap-2"
@@ -34,13 +38,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </span>
         </div>
         {/* Imagen encima */}
-        <img
+        {!(project.images && project.images.length > 1) && <img
           src={assetUrl(project.image)}
           alt={project.title}
           className={`relative z-10 w-full h-full object-cover transition-transform duration-500 ${isClickable ? 'group-hover:scale-105' : ''}`}
           loading="lazy"
           onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
-        />
+        />}
 
         {/* Hover arrow — only for clickable cards */}
         {isClickable && (
@@ -161,7 +165,7 @@ export function Projects() {
           </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {siteData.projects.map((p, i) => (
             <ProjectCard key={p.title} project={p as Project} index={i} />
           ))}
