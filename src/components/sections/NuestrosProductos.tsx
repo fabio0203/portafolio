@@ -32,7 +32,7 @@ export function NuestrosProductos() {
             return (
               <SectionReveal key={id} delay={k * 0.1}>
                 <article className="h-full flex flex-col rounded-2xl overflow-hidden" style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-                  <Carrusel fotos={p.capturas} proporcion="16/10" />
+                  <Carrusel fotos={p.capturas} proporcion="19/10" />
                   <div className="flex flex-col gap-3 p-7 flex-1">
                     <div className="flex items-center gap-3">
                       <span className="w-2.5 h-2.5 rounded-full" style={{ background: p.acento }} />

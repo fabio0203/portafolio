@@ -179,7 +179,7 @@ const es = {
       title: 'Menú digital',
       description:
         'Menú digital interactivo para restaurante, accesible desde el móvil del comensal.',
-      image: '/poseidon.png',
+      image: '/proyectos/poseidon-tarjeta.webp',
       tags: ['Web', 'Restaurante'],
       href: null,
     },

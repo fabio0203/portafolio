@@ -17,10 +17,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       {/* Image */}
       <div
         className="relative overflow-hidden"
-        style={{ aspectRatio: '16/10', background: 'var(--color-surface-2)' }}
+        style={{ aspectRatio: '19/10', background: 'var(--color-surface-2)' }}
       >
         {project.images && project.images.length > 1 ? (
-          <Carrusel className="!absolute inset-0 z-10" fotos={project.images.map((src, k) => ({ src, alt: `${project.title} — captura ${k + 1}` }))} proporcion="16/10" />
+          <Carrusel className="!absolute inset-0 z-10" fotos={project.images.map((src, k) => ({ src, alt: `${project.title} — captura ${k + 1}` }))} proporcion="19/10" />
         ) : null}
         {/* Placeholder detrás */}
         <div
@@ -41,7 +41,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         {!(project.images && project.images.length > 1) && <img
           src={assetUrl(project.image)}
           alt={project.title}
-          className={`relative z-10 w-full h-full object-cover transition-transform duration-500 ${isClickable ? 'group-hover:scale-105' : ''}`}
+          className={`relative z-10 w-full h-full object-contain transition-transform duration-500 ${isClickable ? 'group-hover:scale-[1.02]' : ''}`}
           loading="lazy"
           onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
         />}

@@ -11,6 +11,8 @@ interface Props {
   fotos: Foto[]
   /** Proporción del recuadro, p. ej. "16/10" */
   proporcion?: string
+  /** contain = la captura se ve entera, sin recortes (por defecto); cover = llena el recuadro */
+  ajuste?: 'contain' | 'cover'
   /** Recorta desde arriba (capturas de pantalla) */
   arriba?: boolean
   intervalo?: number
@@ -22,7 +24,7 @@ interface Props {
 const ETIQUETAS = { anterior: 'Foto anterior', siguiente: 'Foto siguiente', ir: 'Ir a la foto' }
 
 /** Carrusel ligero y accesible: flechas, puntos, deslizar, teclado y pausa al pasar el ratón. */
-export function Carrusel({ fotos, proporcion = '16/10', arriba = true, intervalo = 5000, className = '', style, etiquetas = ETIQUETAS }: Props) {
+export function Carrusel({ fotos, proporcion = '19/10', ajuste = 'contain', arriba = true, intervalo = 5000, className = '', style, etiquetas = ETIQUETAS }: Props) {
   const [i, setI] = useState(0)
   const [pausa, setPausa] = useState(false)
   const [cargadas, setCargadas] = useState<Set<number>>(() => new Set([0]))
@@ -86,7 +88,7 @@ export function Carrusel({ fotos, proporcion = '16/10', arriba = true, intervalo
           alt={f.alt}
           aria-hidden={k !== i}
           loading={k === 0 ? 'eager' : 'lazy'}
-          className="absolute inset-0 w-full h-full object-cover"
+          className={`absolute inset-0 w-full h-full ${ajuste === 'cover' ? 'object-cover' : 'object-contain'}`}
           style={{
             objectPosition: arriba ? 'top' : 'center',
             opacity: k === i ? 1 : 0,

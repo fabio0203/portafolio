@@ -72,8 +72,8 @@ export function Productos() {
               className="group block rounded-3xl overflow-hidden transition-transform hover:-translate-y-1"
               style={tarjeta}
             >
-              <div className="aspect-[16/9] overflow-hidden" style={{ background: '#fff' }}>
-                <img src={p.capturas[0].src} alt={p.capturas[0].alt} loading="lazy" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+              <div className="aspect-[19/10] overflow-hidden" style={{ background: '#fff' }}>
+                <img src={p.capturas[0].src} alt={p.capturas[0].alt} loading="lazy" className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
               </div>
               <div className="p-7">
                 <div className="flex items-center gap-3">

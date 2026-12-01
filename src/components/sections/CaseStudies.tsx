@@ -200,18 +200,18 @@ function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
           className={`relative overflow-hidden rounded-2xl ${isEven ? 'md:order-2' : 'md:order-1'}`}
           style={{ border: '1px solid var(--color-border)' }}
         >
-          <Carrusel fotos={cs.images.map((src, k) => ({ src, alt: `${cs.title} — captura ${k + 1}` }))} proporcion="16/10" />
+          <Carrusel fotos={cs.images.map((src, k) => ({ src, alt: `${cs.title} — captura ${k + 1}` }))} proporcion="19/10" />
         </div>
       ) : (
       <div
         className={`relative overflow-hidden rounded-2xl ${isEven ? 'md:order-2' : 'md:order-1'}`}
-        style={{ background: 'var(--color-surface-2)', aspectRatio: '4/3' }}
+        style={{ background: 'var(--color-surface-2)', aspectRatio: '19/10' }}
       >
-        <div ref={imageRef} className="absolute inset-[-15%] w-[130%] h-[130%]">
+        <div ref={imageRef} className="absolute inset-0 w-full h-full">
           <img
             src={assetUrl(cs.image)}
             alt={cs.title}
-            className="relative z-10 w-full h-full object-cover"
+            className="relative z-10 w-full h-full object-contain"
             loading="lazy"
             onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
           />
