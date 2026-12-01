@@ -12,7 +12,7 @@ export function About() {
         {/* Image / founder column */}
         <SectionReveal direction="left">
           <div className="relative rounded-2xl overflow-hidden" style={{ border: '1px solid var(--color-border)' }}>
-            <Carrusel fotos={siteData.aboutPhotos} proporcion="4/5" ajuste="cover" arriba={false} />
+            <Carrusel fotos={siteData.aboutPhotos} proporcion="4/5" ajuste="cover" arriba={false} intervalo={6000} />
             {/* Accent corner decoration */}
             <div
               className="absolute bottom-0 left-0 w-24 h-24 rounded-tr-2xl pointer-events-none"

@@ -37,7 +37,7 @@ const es = {
     'Detrás de Almanac está Fabio Turiño Rodríguez, ingeniero de software especializado en desarrollo web y sistemas de gestión, con proyectos entregados para empresas de distintos países. Cada proyecto refleja un compromiso directo con la calidad y el resultado.',
   ],
   aboutPhotos: [
-    { src: '/sobre/codigo.webp', alt: 'Editor de código con la función de reservas de un sistema' },
+    { src: '/sobre/intro-almanac.webp', video: '/sobre/intro-almanac.mp4', alt: 'Presentación de Almanac: web, clientes, Google, WhatsApp, reservas y pagos se conectan en el logo de Almanac' },
     { src: '/sobre/analiticas.webp', alt: 'Panel de analíticas con visitas, clientes y ventas' },
     { src: '/sobre/movil.webp', alt: 'Móvil con la web de un negocio y su botón de reserva' },
     { src: '/sobre/conexiones.webp', alt: 'Almanac en el centro conectando web, Google, WhatsApp, pagos, reservas y clientes' },
@@ -274,7 +274,7 @@ const en: SiteData = {
     'Behind Almanac is Fabio Turiño Rodríguez, a software engineer specialized in web development and management systems, with projects delivered for companies in several countries. Every project reflects a direct commitment to quality and results.',
   ],
   aboutPhotos: [
-    { src: '/sobre/codigo.webp', alt: 'Code editor showing a booking function' },
+    { src: '/sobre/intro-almanac.webp', video: '/sobre/intro-almanac.mp4', alt: 'Almanac intro: website, customers, Google, WhatsApp, bookings and payments connect into the Almanac logo' },
     { src: '/sobre/analiticas.webp', alt: 'Analytics dashboard with visits, customers and sales' },
     { src: '/sobre/movil.webp', alt: 'Phone showing a business website with a booking button' },
     { src: '/sobre/conexiones.webp', alt: 'Almanac connecting website, Google, WhatsApp, payments, bookings and customers' },

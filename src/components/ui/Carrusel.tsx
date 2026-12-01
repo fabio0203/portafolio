@@ -5,6 +5,8 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 export interface Foto {
   src: string
   alt: string
+  /** Vídeo corto (mp4, sin sonido). `src` se usa como imagen de portada. */
+  video?: string
 }
 
 interface Props {
@@ -30,6 +32,7 @@ export function Carrusel({ fotos, proporcion = '19/10', ajuste = 'contain', arri
   const [cargadas, setCargadas] = useState<Set<number>>(() => new Set([0]))
   const reduced = useReducedMotion()
   const toque = useRef<number | null>(null)
+  const videos = useRef<Record<number, HTMLVideoElement | null>>({})
   const n = fotos.length
 
   const ir = useCallback(
@@ -54,6 +57,17 @@ export function Carrusel({ fotos, proporcion = '19/10', ajuste = 'contain', arri
     const t = window.setTimeout(() => setCargadas((s) => (s.has(j) ? s : new Set(s).add(j))), 1500)
     return () => window.clearTimeout(t)
   }, [i, n])
+
+  // El vídeo de la diapositiva activa empieza desde el principio; los demás se pausan
+  useEffect(() => {
+    Object.entries(videos.current).forEach(([k, v]) => {
+      if (!v) return
+      if (Number(k) === i && !reduced) {
+        v.currentTime = 0
+        v.play().catch(() => {})
+      } else v.pause()
+    })
+  }, [i, reduced])
 
   if (!n) return null
 
@@ -81,7 +95,21 @@ export function Carrusel({ fotos, proporcion = '19/10', ajuste = 'contain', arri
       role={n > 1 ? 'region' : undefined}
       aria-roledescription={n > 1 ? 'carrusel' : undefined}
     >
-      {fotos.map((f, k) => (
+      {fotos.map((f, k) => f.video ? (
+        <video
+          key={f.video}
+          ref={(el) => { videos.current[k] = el }}
+          src={cargadas.has(k) && !reduced ? assetUrl(f.video) : undefined}
+          poster={assetUrl(f.src)}
+          muted
+          playsInline
+          preload={k === 0 ? 'auto' : 'none'}
+          aria-label={f.alt}
+          aria-hidden={k !== i}
+          className={`absolute inset-0 w-full h-full ${ajuste === 'cover' ? 'object-cover' : 'object-contain'}`}
+          style={{ opacity: k === i ? 1 : 0, transition: reduced ? 'none' : 'opacity 600ms ease' }}
+        />
+      ) : (
         <img
           key={f.src}
           src={cargadas.has(k) ? assetUrl(f.src) : undefined}
