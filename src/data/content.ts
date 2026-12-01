@@ -38,9 +38,6 @@ const es = {
   ],
   aboutPhotos: [
     { src: '/sobre/intro-almanac.webp', video: '/sobre/intro-almanac.mp4', alt: 'Presentación de Almanac: web, clientes, Google, WhatsApp, reservas y pagos se conectan en el logo de Almanac' },
-    { src: '/sobre/analiticas.webp', alt: 'Panel de analíticas con visitas, clientes y ventas' },
-    { src: '/sobre/movil.webp', alt: 'Móvil con la web de un negocio y su botón de reserva' },
-    { src: '/sobre/conexiones.webp', alt: 'Almanac en el centro conectando web, Google, WhatsApp, pagos, reservas y clientes' },
   ],
 
   // ── Servicios ─────────────────────────────────────────────────────
@@ -275,9 +272,6 @@ const en: SiteData = {
   ],
   aboutPhotos: [
     { src: '/sobre/intro-almanac.webp', video: '/sobre/intro-almanac.mp4', alt: 'Almanac intro: website, customers, Google, WhatsApp, bookings and payments connect into the Almanac logo' },
-    { src: '/sobre/analiticas.webp', alt: 'Analytics dashboard with visits, customers and sales' },
-    { src: '/sobre/movil.webp', alt: 'Phone showing a business website with a booking button' },
-    { src: '/sobre/conexiones.webp', alt: 'Almanac connecting website, Google, WhatsApp, payments, bookings and customers' },
   ],
 
   services: [

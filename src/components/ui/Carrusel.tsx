@@ -103,6 +103,8 @@ export function Carrusel({ fotos, proporcion = '19/10', ajuste = 'contain', arri
           poster={assetUrl(f.src)}
           muted
           playsInline
+          loop={n === 1}
+          autoPlay={n === 1 && !reduced}
           preload={k === 0 ? 'auto' : 'none'}
           aria-label={f.alt}
           aria-hidden={k !== i}
