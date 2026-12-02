@@ -3,15 +3,16 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useContactModal } from '../../context/ContactModalContext'
 import { whatsappHref } from '../../data/content'
 import { useSite } from '../../i18n/LangContext'
-import { registrarEvento } from '../../lib/track'
+import { registrarContacto, registrarEvento, refContacto } from '../../lib/track'
 
 
 export function ContactModal() {
   const { open, closeModal } = useContactModal()
   const siteData = useSite()
   const ui = siteData.ui
-  const WA_HREF = whatsappHref(siteData.whatsappTexto)
-  const EMAIL_HREF = `https://mail.google.com/mail/?view=cm&fs=1&to=${siteData.email}&su=${encodeURIComponent(ui.emailSubject)}`
+  const ref = refContacto()
+  const WA_HREF = whatsappHref(`${siteData.whatsappTexto} (ref ${ref})`)
+  const EMAIL_HREF = `https://mail.google.com/mail/?view=cm&fs=1&to=${siteData.email}&su=${encodeURIComponent(`${ui.emailSubject} · ref ${ref}`)}`
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeModal() }
@@ -102,7 +103,7 @@ export function ContactModal() {
                 href={WA_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => { registrarEvento('clic_whatsapp', 'modal'); closeModal() }}
+                onClick={() => { registrarEvento('clic_whatsapp', 'modal'); registrarContacto('WhatsApp', ref, 'hablemos'); closeModal() }}
                 className="flex items-center gap-4 p-4 rounded-xl transition-all duration-200"
                 style={{
                   background: 'var(--color-surface-2)',
@@ -148,7 +149,7 @@ export function ContactModal() {
                 href={EMAIL_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => { registrarEvento('clic_correo', 'modal'); setTimeout(closeModal, 200) }}
+                onClick={() => { registrarEvento('clic_correo', 'modal'); registrarContacto('Correo', ref, 'hablemos'); setTimeout(closeModal, 200) }}
                 className="flex items-center gap-4 p-4 rounded-xl transition-all duration-200"
                 style={{
                   background: 'var(--color-surface-2)',

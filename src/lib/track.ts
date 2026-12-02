@@ -54,6 +54,25 @@ export function registrarEvento(evento: string, detalle = '') {
   void enviar({ accion: 'web_evento', datos: { ...base(), evento, detalle } })
 }
 
+/** Código corto que viaja en el mensaje de WhatsApp o en el asunto del correo para enlazarlo con su fila en Web Leads. */
+export function refContacto(): string {
+  const clave = 'almanac_ref'
+  try {
+    const r = sessionStorage.getItem(clave)
+    if (r) return r
+  } catch { /* sin almacenamiento */ }
+  const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
+  let r = 'AL-'
+  for (let i = 0; i < 4; i++) r += abc[Math.floor(Math.random() * abc.length)]
+  try { sessionStorage.setItem(clave, r) } catch { /* sin almacenamiento */ }
+  return r
+}
+
+/** Guarda en la base de datos que alguien abrió WhatsApp o el correo para hablar con Almanac. */
+export function registrarContacto(canal: 'WhatsApp' | 'Correo', ref: string, desde = '') {
+  void enviar({ accion: 'web_contacto', datos: { ...base(), canal, ref, desde } })
+}
+
 export function enviarSolicitud(datos: Record<string, string>) {
   return enviar({ accion: 'web_lead', datos: { ...base(), ...datos } })
 }

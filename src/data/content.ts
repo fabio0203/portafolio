@@ -133,8 +133,6 @@ const es = {
       ],
       testimonial:
         '"La página está excelente, de verdad que sí. Gracias por tu talento, eres todo un profesional. Está todo muy bien, estamos de acuerdo todos."',
-      link: 'https://pacunato.com',
-      linkText: 'Ver sitio',
       image: '/pacunato.png',
       images: ['/pacunato.png', '/proyectos/pacunato-servicios.webp', '/proyectos/pacunato-cotizacion.webp', '/proyectos/pacunato-nosotros.webp'],
       tags: ['HTML/CSS', 'SEO', 'Email Marketing'],
@@ -222,9 +220,9 @@ const es = {
     packagesCta: 'Pedir presupuesto',
     packagesPopular: 'El más pedido',
     auditKicker: 'Auditoría gratis',
-    auditTitle: '¿Tu web te está haciendo perder clientes?',
+    auditTitle: '¿Tu web está rindiendo todo lo que podría?',
     auditText:
-      'Déjanos tu web y en 48 horas te mandamos una auditoría gratis: velocidad, posición en Google, cómo se ve en el móvil y qué te está costando clientes. Sin compromiso.',
+      'Déjanos tu web y en 48 horas te mandamos una auditoría gratis: velocidad, posición en Google, cómo se ve en el móvil y qué mejorar para que te traiga más clientes. Sin compromiso.',
     auditPoints: ['Velocidad y móvil', 'Posición en Google y Maps', 'Qué le falta para vender'],
     form: {
       name: 'Tu nombre',
@@ -323,7 +321,6 @@ const en: SiteData = {
         { display: '<1s', value: 0, suffix: '', label: 'Load time' },
       ],
       testimonial: '"The website is excellent, it truly is. Thank you for your talent, you are a true professional. Everything is great, we all agree."',
-      linkText: 'Visit site',
     },
     {
       ...es.caseStudies[1],
@@ -379,9 +376,9 @@ const en: SiteData = {
     packagesCta: 'Get a quote',
     packagesPopular: 'Most popular',
     auditKicker: 'Free audit',
-    auditTitle: 'Is your website losing you customers?',
+    auditTitle: 'Is your website performing as well as it could?',
     auditText:
-      'Send us your website and within 48 hours we’ll send you a free audit: speed, Google ranking, how it looks on mobile and what is costing you customers. No strings attached.',
+      'Send us your website and within 48 hours we’ll send you a free audit: speed, Google ranking, how it looks on mobile and what to improve so it brings you more customers. No strings attached.',
     auditPoints: ['Speed and mobile', 'Google and Maps ranking', 'What it needs to sell'],
     form: {
       name: 'Your name',
