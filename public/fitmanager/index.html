@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FitManager · Sistema de gestión para gimnasios</title>
+<meta name="description" content="FitManager: clientes, membresías, cobros, personal y gastos de tu gimnasio en un solo sistema. En la nube o instalado. Pide una demo.">
+<meta name="theme-color" content="#FAF8F5">
+<meta property="og:title" content="FitManager · Sistema de gestión para gimnasios">
+<meta property="og:description" content="Quién vence hoy, quién ya pagó y cuánto entró este mes. Pide una demo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://almanac-tech.pages.dev/fitmanager/poster.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fm.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-fm" viewBox="0 0 32 32"><g transform="rotate(-45 16 16)" fill="currentColor"><rect x="2" y="11" width="4" height="10" rx="1.6"/><rect x="7" y="8" width="4.4" height="16" rx="1.8"/><rect x="11" y="14" width="10" height="4" rx="1"/><rect x="20.6" y="8" width="4.4" height="16" rx="1.8"/><rect x="26" y="11" width="4" height="10" rx="1.6"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.5-4.5a8.4 8.4 0 1 1 15.5-4.4Z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M8.6 10.2h6.8M8.6 13.6h4.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="FitManager, inicio"><svg aria-hidden="true"><use href="#i-fm"/></svg>FitManager</a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#recorrido">Cómo funciona</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#video">Vídeo</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-red" data-wa="menu" href="https://wa.me/50769469760">Pedir una demo</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- HÉROE -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="kicker" data-in>Sistema de gestión para gimnasios</p>
+      <h1 class="display" data-in style="--d:.08s">Quién <em>vence hoy.</em> Quién ya pagó. Cuánto entró.</h1>
+      <p class="lead" data-in style="--d:.16s">FitManager junta clientes, planes, cobros, personal y gastos de tu gimnasio en una sola pantalla. Sin libretas ni hojas de cálculo.</p>
+      <div class="hero-cta" data-in style="--d:.24s">
+        <a class="btn btn-red" data-wa="heroe" href="https://wa.me/50769469760"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir una demo</a>
+        <a class="btn btn-line" href="#video" data-ev="ver_video"><svg aria-hidden="true"><use href="#i-play"/></svg>Ver el sistema</a>
+      </div>
+      <ul class="facts" data-in style="--d:.32s">
+        <li>6 módulos en un sistema</li>
+        <li>En la nube o instalado</li>
+        <li>Varios entrenadores</li>
+      </ul>
+    </div>
+
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="stage-block"></div>
+      <div class="stage-frame">
+        <div class="app-box"><div class="app" data-view="clientes">
+          <aside class="app-side">
+            <div class="app-logo"><svg><use href="#i-fm"/></svg>FitManager</div>
+            <div class="app-nav"><span class="n-clientes"><i></i>Clientes</span><span class="n-ventas"><i></i>Ventas</span><span><i></i>Servicios</span><span><i></i>Paquetes</span><span><i></i>Personal</span><span class="n-gastos"><i></i>Gastos</span></div>
+            <div class="app-ver">FitManager v1.1.0</div>
+          </aside>
+          <div class="app-main">
+            <div class="app-top"><span class="upd">↻ Actualizar</span><span class="adm">Admin</span><span class="av">AF</span></div>
+            <div class="views"><div class="view v-clientes">
+              <div class="v-head"><b>Clientes</b><span class="v-btn">+ Inscribir cliente</span></div>
+              <div class="search">Buscar por nombre, documento o teléfono…</div>
+              <div class="tbl">
+                <div class="tr"><span class="id">ID</span><span>Nombre</span><span class="tn">Entrenador</span><span>Paquete vigente</span><span>Estado</span></div>
+                <div class="tr"><span class="id">84</span><span class="nm">Agustín Díaz Sosa</span><span class="tn">Sebastián Gómez</span><span>Plan Premium Mensual<small>28d</small></span><span class="pill">Activo</span></div>
+                <div class="tr due"><span class="id">41</span><span class="nm">Agustín Gómez Suárez</span><span class="tn">Rodrigo Silva</span><span>Plan Premium Mensual<small><span class="no">Vence hoy</span><span class="ok">1 mes</span></small></span><span class="pill">Activo</span></div>
+                <div class="tr"><span class="id">27</span><span class="nm">Agustín Martínez Silva</span><span class="tn">Carlos Méndez</span><span>Plan Básico Mensual<small>3 mes</small></span><span class="pill">Activo</span></div>
+                <div class="tr"><span class="id">1</span><span class="nm">Agustín Navarro Reyes</span><span class="tn">Rodrigo Silva</span><span>Plan Básico Mensual<small>2 mes</small></span><span class="pill">Activo</span></div>
+                <div class="tr"><span class="id">100</span><span class="nm">Alejandro Gutiérrez Núñez</span><span class="tn">Martín Ruiz</span><span>Plan Básico Mensual<small>3 mes</small></span><span class="pill">Activo</span></div>
+              </div>
+            </div></div>
+          </div>
+        </div></div>
+      </div>
+      <span class="chip chip-due" style="--d:.85s"><svg><use href="#i-clock"/></svg>Vence hoy</span>
+      <span class="chip chip-paid" style="--d:1s"><svg><use href="#i-check"/></svg>Pagado</span>
+      <span class="chip chip-total" style="--d:1.15s">Total del mes <b>$98.500</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problem dark" aria-labelledby="t-problema">
+  <div class="wrap">
+    <p class="kicker">Lo que pasa sin sistema</p>
+    <h2 class="display" id="t-problema">La libreta no avisa <span>quién vence hoy.</span></h2>
+    <ul class="pains">
+      <li><b>01</b>Planes que vencen y nadie cobra, porque nadie se enteró a tiempo.</li>
+      <li><b>02</b>Pagos apuntados en un cuaderno, un chat y una hoja de cálculo distinta.</li>
+      <li><b>03</b>Fin de mes sin saber cuánto entró ni en qué se fue el dinero.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- RECORRIDO -->
+<section class="tour" id="recorrido" aria-labelledby="t-recorrido">
+  <div class="tour-stage">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Un día con FitManager</p>
+        <h2 class="display" id="t-recorrido">Del aviso al cobro, sin salir del sistema.</h2>
+        <ol class="steps" id="steps">
+          <li class="on"><b>Ves quién vence hoy</b><p>La lista de clientes marca en rojo cada plan que se acaba, con su entrenador al lado.</p></li>
+          <li><b>Cobras la renovación</b><p>Registras la venta, queda como pagada y el total del mes sube solo.</p></li>
+          <li><b>Sabes en qué se fue</b><p>Sueldos, alquiler, equipamiento: cada gasto por tipo, con su gráfico.</p></li>
+        </ol>
+      </div>
+
+      <div class="app-box" aria-hidden="true"><div class="app" id="tourApp" data-view="clientes">
+        <aside class="app-side">
+          <div class="app-logo"><svg><use href="#i-fm"/></svg>FitManager</div>
+          <div class="app-nav"><span class="n-clientes"><i></i>Clientes</span><span class="n-ventas"><i></i>Ventas</span><span><i></i>Servicios</span><span><i></i>Paquetes</span><span><i></i>Personal</span><span class="n-gastos"><i></i>Gastos</span></div>
+          <div class="app-ver">FitManager v1.1.0</div>
+        </aside>
+        <div class="app-main">
+          <div class="app-top"><span class="upd">↻ Actualizar</span><span class="adm">Admin</span><span class="av">AF</span></div>
+          <div class="views">
+            <div class="view v-clientes">
+              <div class="v-head"><b>Clientes</b><span class="v-btn">+ Inscribir cliente</span></div>
+              <div class="search">Buscar por nombre, documento o teléfono…</div>
+              <div class="tbl">
+                <div class="tr"><span class="id">ID</span><span>Nombre</span><span class="tn">Entrenador</span><span>Paquete vigente</span><span>Estado</span></div>
+                <div class="tr"><span class="id">84</span><span class="nm">Agustín Díaz Sosa</span><span class="tn">Sebastián Gómez</span><span>Plan Premium Mensual<small>28d</small></span><span class="pill">Activo</span></div>
+                <div class="tr due"><span class="id">41</span><span class="nm">Agustín Gómez Suárez</span><span class="tn">Rodrigo Silva</span><span>Plan Premium Mensual<small><span class="no">Vence hoy</span><span class="ok">1 mes</span></small></span><span class="pill">Activo</span></div>
+                <div class="tr"><span class="id">27</span><span class="nm">Agustín Martínez Silva</span><span class="tn">Carlos Méndez</span><span>Plan Básico Mensual<small>3 mes</small></span><span class="pill">Activo</span></div>
+                <div class="tr"><span class="id">1</span><span class="nm">Agustín Navarro Reyes</span><span class="tn">Rodrigo Silva</span><span>Plan Básico Mensual<small>2 mes</small></span><span class="pill">Activo</span></div>
+                <div class="tr"><span class="id">100</span><span class="nm">Alejandro Gutiérrez Núñez</span><span class="tn">Martín Ruiz</span><span>Plan Básico Mensual<small>3 mes</small></span><span class="pill">Activo</span></div>
+              </div>
+            </div>
+            <div class="view v-ventas">
+              <div class="v-head"><b>Ventas</b><span class="v-btn">+ Registrar venta</span></div>
+              <div class="tbl">
+                <div class="month"><b>Noviembre de 2026 <span style="color:#8d867c">(<span id="nVentas">22</span> ventas)</span></b><span class="tot">Total: $<span id="totVentas">98.500</span>,00</span></div>
+                <div class="sr new"><span class="d">28/11/2026</span><span class="nm">Agustín Gómez Suárez</span><span class="pl">Plan Premium Mensual</span><span class="a">$5.000</span><span class="pill">Pagado</span></div>
+                <div class="sr"><span class="d">28/11/2026</span><span class="nm">Vanesa Vega Gutiérrez</span><span class="pl">Plan Trimestral</span><span class="a">$11.000</span><span class="pill">Pagado</span></div>
+                <div class="sr"><span class="d">28/11/2026</span><span class="nm">Victoria Medina Torres</span><span class="pl">Plan Premium Mensual</span><span class="a">$5.000</span><span class="pill">Pagado</span></div>
+                <div class="sr"><span class="d">28/11/2026</span><span class="nm">Victoria Medina Torres</span><span class="pl">Plan Trimestral</span><span class="a">$11.000</span><span class="pill pend">Pendiente</span></div>
+                <div class="sr"><span class="d">28/11/2026</span><span class="nm">Daniela Díaz Castro</span><span class="pl">Plan Básico Mensual</span><span class="a">$2.500</span><span class="pill">Pagado</span></div>
+                <div class="sr"><span class="d">28/11/2026</span><span class="nm">Daniela Díaz Castro</span><span class="pl">Plan Premium Mensual</span><span class="a">$5.000</span><span class="pill">Pagado</span></div>
+              </div>
+            </div>
+            <div class="view v-gastos">
+              <div class="v-head"><b>Gastos</b><span class="v-btn">+ Nuevo gasto</span></div>
+              <div class="g-total"><span>Total histórico</span><b>$4.475.013,00</b></div>
+              <div class="g-card">
+                <svg class="donut" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" pathLength="100" stroke="#2B78D6" stroke-dasharray="55.5 100" stroke-dashoffset="0"/>
+                  <circle cx="50" cy="50" r="40" pathLength="100" stroke="#E8693A" stroke-dasharray="23.5 100" stroke-dashoffset="-55.5"/>
+                  <circle cx="50" cy="50" r="40" pathLength="100" stroke="#1FB07A" stroke-dasharray="8.9 100" stroke-dashoffset="-79"/>
+                  <circle cx="50" cy="50" r="40" pathLength="100" stroke="#E8A80C" stroke-dasharray="4.8 100" stroke-dashoffset="-87.9"/>
+                  <circle cx="50" cy="50" r="40" pathLength="100" stroke="#E87AA0" stroke-dasharray="2.1 100" stroke-dashoffset="-92.7"/>
+                  <circle cx="50" cy="50" r="40" pathLength="100" stroke="#0A7D0A" stroke-dasharray="1.9 100" stroke-dashoffset="-94.8"/>
+                  <circle cx="50" cy="50" r="40" pathLength="100" stroke="#8A8A8A" stroke-dasharray="3.3 100" stroke-dashoffset="-96.7"/>
+                  <circle class="cover" cx="50" cy="50" r="40" pathLength="100"/>
+                </svg>
+                <div class="lg">
+                  <div><i style="background:#2B78D6"></i><span>Sueldos</span><span>$2.484.375</span><span>55.5%</span></div>
+                  <div><i style="background:#E8693A"></i><span>Alquiler</span><span>$1.051.946</span><span>23.5%</span></div>
+                  <div><i style="background:#1FB07A"></i><span>Equipamiento nuevo</span><span>$399.977</span><span>8.9%</span></div>
+                  <div><i style="background:#E8A80C"></i><span>Electricidad</span><span>$214.747</span><span>4.8%</span></div>
+                  <div><i style="background:#E87AA0"></i><span>Mantenimiento</span><span>$93.086</span><span>2.1%</span></div>
+                  <div><i style="background:#0A7D0A"></i><span>Publicidad</span><span>$84.605</span><span>1.9%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+
+      <div class="tour-shots">
+        <img src="/productos/fitmanager/clientes.webp" width="1600" height="824" loading="lazy" alt="Lista de clientes de FitManager con entrenador, plan vigente y días restantes">
+        <img src="/productos/fitmanager/ventas.webp" width="1600" height="824" loading="lazy" alt="Ventas del mes en FitManager con estado pagado o pendiente">
+        <img src="/productos/fitmanager/gastos.webp" width="1600" height="824" loading="lazy" alt="Gastos por tipo en FitManager con gráfico circular">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCIONES -->
+<section class="features" id="funciones" aria-labelledby="t-funciones">
+  <div class="wrap">
+    <p class="kicker">Lo que incluye</p>
+    <h2 class="display" id="t-funciones">Seis módulos. Un solo lugar.</h2>
+    <div class="grid">
+      <article class="card"><h3>Clientes y membresías</h3><p>Cada cliente con su entrenador, su plan vigente y los días que le quedan.</p><div class="frag"><span class="r">Vence hoy</span><span class="g">28d</span><span class="g">3 mes</span></div></article>
+      <article class="card"><h3>Planes y paquetes</h3><p>Cada plan con los servicios que incluye y su precio.</p><div class="frag"><span>Mensual</span><span>Trimestral</span><span>Semestral</span><span>Anual</span></div></article>
+      <article class="card"><h3>Ventas y cobros</h3><p>Cada pago registrado, con el total del mes siempre a la vista.</p><div class="frag"><span class="g">Pagado</span><span class="y">Pendiente</span></div></article>
+      <article class="card"><h3>Servicios</h3><p>Los que ofrezcas en tu gimnasio, dados de alta una vez.</p><div class="frag"><span>Sala de pesas</span><span>Spinning</span><span>Yoga</span><span>Nutrición</span></div></article>
+      <article class="card"><h3>Personal y entrenadores</h3><p>Tu equipo en el sistema y cada cliente asignado a su entrenador.</p><div class="frag"><span>Entrenador</span><span>→</span><span>Sus clientes</span></div></article>
+      <article class="card"><h3>Gastos por tipo</h3><p>En qué se va el dinero, con su gráfico.</p><div class="bars"><div><span>Sueldos</span><i style="width:100%"></i><span>55,5%</span></div><div><span>Alquiler</span><i style="width:42%"></i><span>23,5%</span></div><div><span>Equipamiento</span><i style="width:16%"></i><span>8,9%</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- VÍDEO -->
+<section class="film dark on-dark" id="video" aria-labelledby="t-video">
+  <div class="wrap">
+    <div class="film-head">
+      <div><p class="kicker">El sistema por dentro</p><h2 class="display" id="t-video">Míralo funcionar.</h2></div>
+      <p>Medio minuto por las pantallas reales de FitManager: clientes, paquetes, ventas y gastos.</p>
+    </div>
+    <div class="player">
+      <video id="demo" controls playsinline muted preload="none" poster="poster.jpg" width="1280" height="720">
+        <source src="fitmanager-demo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO EMPIEZAS -->
+<section class="start" aria-labelledby="t-empezar">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Para quién es</p>
+      <h2 class="display" id="t-empezar">Empiezas con una demo.</h2>
+      <p class="lead">Nos escribes, te enseñamos FitManager con el caso de tu gimnasio y decides con el sistema delante.</p>
+      <ul class="who"><li>Gimnasios</li><li>Boxes de CrossFit</li><li>Estudios funcionales</li><li>Centros deportivos</li><li>Centros de yoga</li></ul>
+    </div>
+    <ol class="how">
+      <li><div><b>Pides la demo</b><p>Un mensaje por WhatsApp. Te respondemos nosotros, no un formulario.</p></div></li>
+      <li><div><b>Eliges cómo usarlo</b><p>En la nube, desde el navegador o el móvil. O instalado, con tu clave de licencia.</p></div></li>
+      <li><div><b>Cargamos tu gimnasio</b><p>Te damos tu acceso y te ayudamos a cargar tus planes y tus clientes.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section class="faq" id="preguntas" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div><p class="kicker">Preguntas frecuentes</p><h2 class="display" id="t-faq">Antes de escribirnos.</h2></div>
+    <div>
+      <details><summary>¿En la nube o instalado?</summary><p>Tú eliges. En la nube entras desde el navegador o el móvil. Instalado, lo descargas y lo activas con tu clave de licencia.</p></details>
+      <details><summary>¿Sirve para varios entrenadores?</summary><p>Sí. Registras a tu personal y asignas cada cliente a su entrenador.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Depende de tu gimnasio y de cómo lo quieras usar. Te damos el precio en la demo, sin compromiso.</p></details>
+      <details><summary>¿Quién me ayuda a empezar?</summary><p>Nosotros. Te escribimos por correo o WhatsApp con tu acceso y te ayudamos a cargar tus planes y clientes.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="close" aria-labelledby="t-cierre">
+  <div class="wrap">
+    <h2 class="display" id="t-cierre">Que no se te venza ni uno más.</h2>
+    <p>Pide tu demo de FitManager y mira tu gimnasio en una sola pantalla.</p>
+    <div class="row">
+      <a class="btn btn-white" data-wa="cierre" href="https://wa.me/50769469760"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir una demo</a>
+      <a class="btn btn-line" href="#video" data-ev="ver_video_cierre">Ver el sistema</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>FitManager es un producto de <a href="https://almanac-tech.pages.dev/">Almanac</a>.</span>
+    <span>WhatsApp <a data-wa="pie" href="https://wa.me/50769469760">+507 6946-9760</a> · <a href="https://almanac-tech.pages.dev/privacidad">Privacidad</a></span>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-red" data-wa="barra_movil" href="https://wa.me/50769469760"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir una demo</a></div>
+
+<script src="fm.js" defer></script>
+</body>
+</html>

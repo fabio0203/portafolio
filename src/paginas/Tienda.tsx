@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLang } from '../i18n/LangContext'
-import { productos, ORDEN, textosTienda, type Producto } from '../data/productos'
+import { productos, ORDEN, textosTienda, LANDING, esExterna, type Producto } from '../data/productos'
 import { PRECIOS, ENTREGAS, MONEDA, NOMBRES, type PlanId, type EntregaId, type ProductoId } from '../data/precios'
 import { whatsappHref } from '../data/content'
 import { alPulsarEnlace } from '../lib/rutas'
@@ -67,8 +67,9 @@ export function Productos() {
           return (
             <a
               key={id}
-              href={`/productos/${id}`}
-              onClick={(e) => alPulsarEnlace(e, `/productos/${id}`)}
+              href={LANDING[id]}
+              {...(esExterna(LANDING[id]) ? { target: '_blank', rel: 'noopener' } : {})}
+              onClick={() => registrarEvento('tienda_producto', id)}
               className="group block rounded-3xl overflow-hidden transition-transform hover:-translate-y-1"
               style={tarjeta}
             >

@@ -1,14 +1,13 @@
 import { SectionReveal } from '../ui/SectionReveal'
 import { Carrusel } from '../ui/Carrusel'
 import { useLang, useSite } from '../../i18n/LangContext'
-import { productos } from '../../data/productos'
+import { productos, LANDING, esExterna } from '../../data/productos'
 import type { ProductoId } from '../../data/precios'
-import { alPulsarEnlace } from '../../lib/rutas'
 import { registrarEvento } from '../../lib/track'
 
 const EN_PORTADA: ProductoId[] = ['fitmanager', 'astrogestion']
 
-/** Sección de la portada que enseña los sistemas propios y lleva a su página de producto. */
+/** Sección de la portada que enseña los sistemas propios y lleva a la landing de cada uno. */
 export function NuestrosProductos() {
   const { lang } = useLang()
   const ui = useSite().ui
@@ -28,7 +27,7 @@ export function NuestrosProductos() {
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
           {EN_PORTADA.map((id, k) => {
             const p = productos[lang][id]
-            const ruta = `/productos/${id}`
+            const ruta = LANDING[id]
             return (
               <SectionReveal key={id} delay={k * 0.1}>
                 <article className="h-full flex flex-col rounded-2xl overflow-hidden" style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
@@ -42,10 +41,8 @@ export function NuestrosProductos() {
                     <div className="mt-auto pt-3">
                       <a
                         href={ruta}
-                        onClick={(e) => {
-                          registrarEvento('portada_producto', id)
-                          alPulsarEnlace(e, ruta)
-                        }}
+                        {...(esExterna(ruta) ? { target: '_blank', rel: 'noopener' } : {})}
+                        onClick={() => registrarEvento('portada_producto', id)}
                         className="inline-block"
                         style={{ background: 'var(--color-accent)', color: '#000', fontFamily: 'var(--font-display)', fontWeight: 700, borderRadius: '999px', padding: '0.8rem 1.5rem' }}
                       >

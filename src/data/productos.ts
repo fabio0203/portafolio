@@ -24,6 +24,13 @@ export interface Producto {
   faq: { p: string; r: string }[]
 }
 
+/** Landing propia de cada producto: el botón de la web lleva aquí. */
+export const LANDING: Record<ProductoId, string> = {
+  astrogestion: 'https://fabio0203.github.io/almanac/',
+  fitmanager: '/fitmanager/',
+}
+export const esExterna = (url: string) => /^https?:\/\//.test(url)
+
 const capt = (id: ProductoId, nombres: [string, string][]) =>
   nombres.map(([f, alt]) => ({ src: `/productos/${id}/${f}.webp`, alt }))
 

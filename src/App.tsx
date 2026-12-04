@@ -17,10 +17,10 @@ import { Audit } from './components/sections/Audit'
 import { LangProvider } from './i18n/LangContext'
 import { registrarVisita } from './lib/track'
 import { useRuta } from './lib/rutas'
-import { Productos, PaginaProducto, Gracias } from './paginas/Tienda'
+import { Productos, Gracias } from './paginas/Tienda'
 import { Privacidad } from './paginas/Privacidad'
 import { NuestrosProductos } from './components/sections/NuestrosProductos'
-import { ORDEN } from './data/productos'
+import { ORDEN, LANDING } from './data/productos'
 import type { ProductoId } from './data/precios'
 
 export default function App() {
@@ -49,10 +49,16 @@ export default function App() {
   )
 }
 
+/** Las antiguas páginas /productos/<id> ya no existen: cada producto tiene su landing. */
+function ALaLanding({ id }: { id: ProductoId }) {
+  useEffect(() => { window.location.replace(LANDING[id]) }, [id])
+  return <div style={{ minHeight: '70vh' }} />
+}
+
 function pagina(ruta: string) {
   if (ruta === '/productos') return <Productos />
   const m = ruta.match(/^\/productos\/([a-z0-9-]+)$/)
-  if (m && (ORDEN as string[]).includes(m[1])) return <PaginaProducto id={m[1] as ProductoId} />
+  if (m && (ORDEN as string[]).includes(m[1])) return <ALaLanding id={m[1] as ProductoId} />
   if (ruta === '/gracias') return <Gracias />
   if (ruta === '/privacidad') return <Privacidad />
   return (
