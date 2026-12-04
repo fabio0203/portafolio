@@ -26,7 +26,7 @@ export interface Producto {
 
 /** Landing propia de cada producto: el botón de la web lleva aquí. */
 export const LANDING: Record<ProductoId, string> = {
-  astrogestion: 'https://fabio0203.github.io/almanac/',
+  astrogestion: '/astrogestion/',
   fitmanager: '/fitmanager/',
 }
 export const esExterna = (url: string) => /^https?:\/\//.test(url)
