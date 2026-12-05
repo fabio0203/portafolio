@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Empieza con FitManager</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="icon" href="../icon.svg">
+<link rel="preload" href="../fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fm.css">
+<link rel="stylesheet" href="/tienda/empezar.css">
+<style>
+:root{--e-bg:#FAF8F5;--e-sup:#fff;--e-ink:#16130F;--e-muted:#6B655C;--e-line:#E7E2DA;--e-acento:#E5322D;--e-ok:#12924A;--e-ok-bg:#DDF4E5;
+  --e-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--e-texto:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;--e-caja:uppercase;--e-lh:.94;--e-r:14px;--e-sombra:6px 6px 0 #16130F}
+body{padding-bottom:0}
+.e-pasos li,.e-guia figure{border-color:#16130F}
+.e-btn:not(.linea){box-shadow:0 6px 0 #B9211D}
+</style>
+</head>
+<body data-entrega="nube">
+<header class="e-top"><div class="e-wrap">
+  <a class="e-marca" href="../" aria-label="FitManager, volver a la página"><svg viewBox="0 0 32 32" aria-hidden="true" style="color:#E5322D"><g transform="rotate(-45 16 16)" fill="currentColor"><rect x="2" y="11" width="4" height="10" rx="1.6"/><rect x="7" y="8" width="4.4" height="16" rx="1.8"/><rect x="11" y="14" width="10" height="4" rx="1"/><rect x="20.6" y="8" width="4.4" height="16" rx="1.8"/><rect x="26" y="11" width="4" height="10" rx="1.6"/></g></svg>FitManager</a>
+  <a class="e-ayuda" data-ayuda href="https://wa.me/50769469760"><span>¿Necesitas ayuda?&nbsp;</span>WhatsApp</a>
+</div></header>
+
+<main>
+<div class="e-hero"><div class="e-wrap">
+  <p class="e-estado" data-estado="sin" role="status" aria-live="polite"><i aria-hidden="true"></i><span></span></p>
+  <h1>Tu gimnasio, <em>en marcha.</em></h1>
+  <p class="e-sub">Aquí tienes cómo entrar a FitManager y qué hacer primero para verlo trabajar con tus clientes de verdad.</p>
+  <p class="e-ref" hidden>Tu número de pedido: <b></b></p>
+</div></div>
+
+<section aria-labelledby="t-acceso"><div class="e-wrap">
+  <p class="e-kicker">Paso a paso</p>
+  <h2 id="t-acceso">Cómo entras a FitManager</h2>
+  <div class="e-modos" role="group" aria-label="Cómo lo vas a usar">
+    <button type="button" value="nube" aria-pressed="true">En la nube</button>
+    <button type="button" value="descarga" aria-pressed="false">Instalado</button>
+  </div>
+  <ol class="e-pasos" data-modo="nube">
+    <li><b>Confirmamos tu pago</b><p>En cuanto TropiPay nos avisa, preparamos tu FitManager en la nube.</p></li>
+    <li><b>Te llega tu acceso</b><p>Tu usuario y tu contraseña, por WhatsApp o por correo.</p></li>
+    <li><b>Entras y listo</b><p>Desde el navegador o el móvil. No hay nada que instalar.</p></li>
+  </ol>
+  <ol class="e-pasos" data-modo="descarga">
+    <li><b>Descarga FitManager</b><p>Con el botón que aparece aquí debajo cuando se confirma tu pago, o con el enlace que te mandamos.</p></li>
+    <li><b>Instálalo</b><p>En la computadora de tu gimnasio.</p></li>
+    <li><b>Actívalo</b><p>Con la clave de licencia que te mandamos por WhatsApp o por correo.</p></li>
+  </ol>
+  <div data-modo="descarga">
+    <a class="e-btn" data-descarga hidden href="#">Descargar FitManager</a>
+    <p class="e-nota" data-sin-descarga>El instalador y tu clave de licencia te llegan por WhatsApp o por correo en cuanto confirmamos tu pago.</p>
+  </div>
+</div></section>
+
+<section aria-labelledby="t-guia"><div class="e-wrap">
+  <p class="e-kicker">Dentro del sistema</p>
+  <h2 id="t-guia">Qué hacer primero</h2>
+  <ol class="e-guia">
+    <li class="solo"><div><h3>Tus servicios</h3><p>Anota lo que ofreces: sala de pesas, clases grupales, spinning, yoga, natación, nutrición… los tuyos.</p></div></li>
+    <li><div><h3>Tus planes</h3><p>Arma tus paquetes: mensual, trimestral, semestral o anual, cada uno con los servicios que incluye.</p></div><figure><img src="/productos/fitmanager/paquetes.webp" alt="Paquetes del gimnasio con precio y servicios incluidos" loading="lazy" width="1600" height="825"></figure></li>
+    <li class="solo"><div><h3>Tu equipo</h3><p>Registra a tu personal y a tus entrenadores, para asignarles sus clientes.</p></div></li>
+    <li><div><h3>Tus clientes</h3><p>Inscribe a cada cliente con su entrenador y su plan. Verás los días que le quedan y quién vence hoy.</p></div><figure><img src="/productos/fitmanager/clientes.webp" alt="Lista de clientes con entrenador, plan vigente y días restantes" loading="lazy" width="1600" height="825"></figure></li>
+    <li><div><h3>Tus cobros</h3><p>Registra cada pago como pagado o pendiente y mira el total del mes.</p></div><figure><img src="/productos/fitmanager/ventas.webp" alt="Ventas del mes con estado pagado o pendiente" loading="lazy" width="1600" height="825"></figure></li>
+    <li><div><h3>Tus gastos</h3><p>Sueldos, alquiler, equipamiento, electricidad, publicidad: en qué se va el dinero, con su gráfico.</p></div><figure><img src="/productos/fitmanager/gastos.webp" alt="Gastos por tipo con gráfico circular" loading="lazy" width="1600" height="825"></figure></li>
+  </ol>
+</div></section>
+
+<section aria-labelledby="t-video"><div class="e-wrap">
+  <p class="e-kicker">Recorrido</p>
+  <h2 id="t-video">Míralo funcionar</h2>
+  <div class="e-video"><video controls playsinline preload="none" poster="../poster.jpg" width="1280" height="720"><source src="../fitmanager-demo.mp4" type="video/mp4"></video></div>
+</div></section>
+
+<section><div class="e-wrap"><div class="e-fin">
+  <h2>¿Te atascas en algo?</h2>
+  <p>Escríbenos y lo vemos contigo: te ayudamos a cargar tus planes y tus clientes.</p>
+  <a class="e-btn" data-ayuda href="https://wa.me/50769469760">Escribir por WhatsApp</a>
+  <p style="font-size:15px;margin-top:10px">O al correo <a href="mailto:almanac.dev.tech@gmail.com?subject=FitManager">almanac.dev.tech@gmail.com</a></p>
+</div></div></section>
+</main>
+
+<footer class="e-pie"><div class="e-wrap">FitManager es un producto de <a href="https://almanac-tech.pages.dev/">Almanac</a>.</div></footer>
+<script src="/tienda/empezar.js" data-producto="fitmanager" data-nombre="FitManager" defer></script>
+</body>
+</html>

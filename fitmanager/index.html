@@ -220,17 +220,38 @@
   </div>
 </section>
 
+<!-- PRECIO -->
+<section class="price" id="precio" aria-labelledby="t-precio">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Precio</p>
+      <h2 class="display" id="t-precio">Un precio. <span>Todo el sistema.</span></h2>
+      <p class="lead">Lo pides aquí mismo, en un minuto. ¿Prefieres hablar antes? Escríbenos por <a data-wa="precio" href="https://wa.me/50769469760">WhatsApp</a> o a <a href="mailto:almanac.dev.tech@gmail.com?subject=FitManager">almanac.dev.tech@gmail.com</a>.</p>
+    </div>
+    <div class="ticket">
+      <p class="tag-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Suscripción mensual</p>
+      <p class="amount"><span class="cur">$</span><b data-precio>20</b><span class="per">USD<br>al mes</span></p>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Los seis módulos: clientes, planes, ventas, servicios, personal y gastos</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>En la nube o instalado en tu computadora, tú eliges</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Te ayudamos a cargar tus planes y tus clientes</li>
+      </ul>
+      <button type="button" class="btn btn-red" data-comprar="precio">Empezar ahora</button>
+    </div>
+  </div>
+</section>
+
 <!-- CÓMO EMPIEZAS -->
 <section class="start" aria-labelledby="t-empezar">
   <div class="wrap">
     <div>
       <p class="kicker">Para quién es</p>
-      <h2 class="display" id="t-empezar">Empiezas con una demo.</h2>
-      <p class="lead">Nos escribes, te enseñamos FitManager con el caso de tu gimnasio y decides con el sistema delante.</p>
+      <h2 class="display" id="t-empezar">Empiezas hoy.</h2>
+      <p class="lead">Lo pides en esta página o nos escribes y te lo enseñamos antes con el caso de tu gimnasio. Tú decides con el sistema delante.</p>
       <ul class="who"><li>Gimnasios</li><li>Boxes de CrossFit</li><li>Estudios funcionales</li><li>Centros deportivos</li><li>Centros de yoga</li></ul>
     </div>
     <ol class="how">
-      <li><div><b>Pides la demo</b><p>Un mensaje por WhatsApp. Te respondemos nosotros, no un formulario.</p></div></li>
+      <li><div><b>Lo pides o pides la demo</b><p>Aquí mismo, o con un mensaje por WhatsApp. Te respondemos nosotros.</p></div></li>
       <li><div><b>Eliges cómo usarlo</b><p>En la nube, desde el navegador o el móvil. O instalado, con tu clave de licencia.</p></div></li>
       <li><div><b>Cargamos tu gimnasio</b><p>Te damos tu acceso y te ayudamos a cargar tus planes y tus clientes.</p></div></li>
     </ol>
@@ -244,7 +265,8 @@
     <div>
       <details><summary>¿En la nube o instalado?</summary><p>Tú eliges. En la nube entras desde el navegador o el móvil. Instalado, lo descargas y lo activas con tu clave de licencia.</p></details>
       <details><summary>¿Sirve para varios entrenadores?</summary><p>Sí. Registras a tu personal y asignas cada cliente a su entrenador.</p></details>
-      <details><summary>¿Cuánto cuesta?</summary><p>Depende de tu gimnasio y de cómo lo quieras usar. Te damos el precio en la demo, sin compromiso.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>20 USD al mes, con todos los módulos, en la nube o instalado.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Con tarjeta, a través de TropiPay. Lo pides en esta página y, si hace falta, lo terminamos contigo por WhatsApp.</p></details>
       <details><summary>¿Quién me ayuda a empezar?</summary><p>Nosotros. Te escribimos por correo o WhatsApp con tu acceso y te ayudamos a cargar tus planes y clientes.</p></details>
     </div>
   </div>
@@ -254,10 +276,10 @@
 <section class="close" aria-labelledby="t-cierre">
   <div class="wrap">
     <h2 class="display" id="t-cierre">Que no se te venza ni uno más.</h2>
-    <p>Pide tu demo de FitManager y mira tu gimnasio en una sola pantalla.</p>
+    <p>Empieza hoy con FitManager o pide tu demo y mira tu gimnasio en una sola pantalla.</p>
     <div class="row">
-      <a class="btn btn-white" data-wa="cierre" href="https://wa.me/50769469760"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir una demo</a>
-      <a class="btn btn-line" href="#video" data-ev="ver_video_cierre">Ver el sistema</a>
+      <button type="button" class="btn btn-white" data-comprar="cierre">Empezar por $<span data-precio>20</span> al mes</button>
+      <a class="btn btn-line" data-wa="cierre" href="https://wa.me/50769469760"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir una demo</a>
     </div>
   </div>
 </section>
@@ -270,8 +292,9 @@
   </div>
 </footer>
 
-<div class="mbar"><a class="btn btn-red" data-wa="barra_movil" href="https://wa.me/50769469760"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir una demo</a></div>
+<div class="mbar"><a class="btn btn-line" data-wa="barra_movil" href="https://wa.me/50769469760"><svg aria-hidden="true"><use href="#i-wa"/></svg>Demo</a><button type="button" class="btn btn-red" data-comprar="barra_movil">Empezar · $<span data-precio>20</span>/mes</button></div>
 
 <script src="fm.js" defer></script>
+<script src="/tienda/comprar.js" data-producto="fitmanager" data-nombre="FitManager" data-precio="20" defer></script>
 </body>
 </html>

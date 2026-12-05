@@ -186,6 +186,27 @@ h2.display{font-size:clamp(2.6rem,6.2vw,5rem)}
 .player{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1px #3a342c}
 .player video{width:100%;height:100%;object-fit:cover}
 
+/* PRECIO: el recibo del sistema (misma etiqueta verde de "Pagado") */
+:root{--tc-acento:var(--red);--tc-texto:var(--text);--tc-titulo:800 2.3rem/.95 var(--display);--tc-tracking:0}
+.tc h2{text-transform:uppercase}
+.price{padding:clamp(72px,11vh,120px) 0 0;scroll-margin-top:60px}
+.price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center}
+.price h2{margin:14px 0 22px}
+.price h2 span{color:var(--red)}
+.price .lead a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.ticket{position:relative;background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:clamp(24px,3.4vw,40px);box-shadow:10px 10px 0 var(--ink)}
+.tag-ok{display:inline-flex;align-items:center;gap:8px;background:var(--green-bg);color:var(--green);font-weight:600;font-size:15px;border-radius:999px;padding:7px 14px}
+.tag-ok svg{width:16px;height:16px}
+.amount{display:flex;align-items:flex-start;gap:6px;margin:18px 0 6px;font-family:var(--display);font-weight:800;line-height:.8}
+.amount .cur{font-size:clamp(2.2rem,4vw,3.2rem);margin-top:.12em}
+.amount b{font-size:clamp(6.5rem,13vw,10.5rem);font-weight:800;letter-spacing:-.02em}
+.amount .per{align-self:flex-end;font:600 1rem/1.15 var(--text);color:var(--muted);margin:0 0 .9em 8px;text-transform:uppercase;letter-spacing:.08em}
+.ticket ul{list-style:none;margin:20px 0 26px;padding:20px 0 0;border-top:2px dashed var(--line);display:grid;gap:12px}
+.ticket li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start}
+.ticket li svg{width:22px;height:22px;color:var(--green);margin-top:2px}
+.ticket .btn{width:100%}
+button.btn{font-family:var(--text)}
+
 /* CÓMO EMPIEZAS */
 .start{padding:clamp(72px,11vh,120px) 0}
 .start .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
@@ -261,7 +282,7 @@ html:not(.js) .steps li{color:var(--ink)}
   .stage-block{inset:8% -6% -7% 10%}
   .chip-due{left:-2%}.chip-paid{right:-2%}
   .grid{grid-template-columns:repeat(2,1fr)}
-  .start .wrap,.faq .wrap{grid-template-columns:1fr}
+  .start .wrap,.faq .wrap,.price .wrap{grid-template-columns:1fr}
 }
 /* Móvil: composición propia */
 @media (max-width:760px){
@@ -306,5 +327,8 @@ html:not(.js) .steps li{color:var(--ink)}
   .mbar.show{transform:none}
   html:not(.js) .mbar{transform:none}
   .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(250,248,245,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-  .mbar .btn{width:100%;min-height:54px;box-shadow:0 4px 0 var(--red-d)}
+  .mbar{gap:10px}
+  .mbar .btn{min-height:54px;padding:0 16px;font-size:16px}
+  .mbar .btn-red{flex:1;box-shadow:0 4px 0 var(--red-d)}
+  .ticket{box-shadow:6px 6px 0 var(--ink)}
 }
