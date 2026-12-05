@@ -10,9 +10,16 @@ export type EntregaId = 'nube' | 'descarga'
 
 export const MONEDA = 'USD'
 
+// Precios decididos por Fabio el 5-12-2026 (suscripción mensual). El plan anual sigue sin precio.
 export const PRECIOS: Record<ProductoId, Record<PlanId, number | null>> = {
-  astrogestion: { mensual: null, anual: null },
-  fitmanager: { mensual: null, anual: null },
+  astrogestion: { mensual: 29, anual: null },
+  fitmanager: { mensual: 20, anual: null },
+}
+
+/** Landing de cada producto dentro de la web. La página de después del pago es <ruta>empezar/. */
+export const RUTAS: Record<ProductoId, string> = {
+  astrogestion: '/astrogestion/',
+  fitmanager: '/fitmanager/',
 }
 
 export const ENTREGAS: Record<ProductoId, EntregaId[]> = {

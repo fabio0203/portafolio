@@ -10,6 +10,9 @@ export interface Env {
   APPS_SCRIPT_URL?: string
   /** La misma clave guardada como CLAVE en las propiedades del Apps Script */
   APPS_SCRIPT_CLAVE?: string
+  /** Enlace del instalador de cada producto. Solo se entrega a pedidos pagados (nunca va en el repositorio). */
+  DESCARGA_FITMANAGER?: string
+  DESCARGA_ASTROGESTION?: string
 }
 
 export const baseTropiPay = (env: Env) =>
@@ -60,6 +63,24 @@ export async function avisarPanel(env: Env, datos: Record<string, unknown>) {
     return r.ok
   } catch {
     return false
+  }
+}
+
+/** Pregunta algo al panel de Alfred (acción con clave) y devuelve su respuesta, o null si no contesta. */
+export async function preguntarPanel<T>(env: Env, accion: string, datos: Record<string, unknown>): Promise<T | null> {
+  if (!env.APPS_SCRIPT_URL || !env.APPS_SCRIPT_CLAVE) return null
+  try {
+    const r = await fetch(env.APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ accion, clave: env.APPS_SCRIPT_CLAVE, datos }),
+      redirect: 'follow',
+    })
+    if (!r.ok) return null
+    const j = (await r.json()) as { ok?: boolean; resultado?: T }
+    return j.ok ? (j.resultado ?? null) : null
+  } catch {
+    return null
   }
 }
 

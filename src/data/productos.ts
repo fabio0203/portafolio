@@ -3,7 +3,7 @@
 // Reseñas: solo de clientes reales y con su permiso. Si la lista está vacía, la sección no se muestra.
 
 import type { Lang } from './content'
-import type { ProductoId, PlanId, EntregaId } from './precios'
+import { RUTAS, type ProductoId, type PlanId, type EntregaId } from './precios'
 
 export interface Resena {
   nombre: string
@@ -25,10 +25,7 @@ export interface Producto {
 }
 
 /** Landing propia de cada producto: el botón de la web lleva aquí. */
-export const LANDING: Record<ProductoId, string> = {
-  astrogestion: '/astrogestion/',
-  fitmanager: '/fitmanager/',
-}
+export const LANDING: Record<ProductoId, string> = RUTAS
 export const esExterna = (url: string) => /^https?:\/\//.test(url)
 
 const capt = (id: ProductoId, nombres: [string, string][]) =>

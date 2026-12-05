@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Empieza con AstroGestion</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F8FAFC">
+<link rel="icon" href="../static/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tienda/empezar.css">
+<style>
+:root{--e-bg:#F8FAFC;--e-sup:#fff;--e-ink:#0F172A;--e-muted:#475569;--e-line:#E2E8F0;--e-acento:#2563EB;--e-ok:#15803D;--e-ok-bg:#DCFCE7;
+  --e-display:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--e-texto:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--e-caja:none;--e-lh:1.06;--e-ls:-.025em;--e-r:20px;--e-sombra:0 18px 40px -22px rgba(30,64,175,.35)}
+.e-hero{background:linear-gradient(135deg,#fff 0%,#F8FAFC 45%,#EFF6FF 100%)}
+.e-fin{background:linear-gradient(135deg,#0F172A,#1E3A8A)}
+.e-fin .e-btn{background:#22D3EE;color:#0F172A}
+.e-btn{border-radius:14px}
+</style>
+</head>
+<body data-entrega="nube">
+<header class="e-top"><div class="e-wrap">
+  <a class="e-marca" href="../" aria-label="AstroGestion, volver a la página"><img src="../static/img/astrogestion-logo.png" alt="ASTROGestion" style="height:54px"></a>
+  <a class="e-ayuda" data-ayuda href="https://wa.me/50769469760"><span>¿Necesitas ayuda?&nbsp;</span>WhatsApp</a>
+</div></header>
+
+<main>
+<div class="e-hero"><div class="e-wrap">
+  <p class="e-estado" data-estado="sin" role="status" aria-live="polite"><i aria-hidden="true"></i><span></span></p>
+  <h1>Tu negocio, <em>bajo control.</em></h1>
+  <p class="e-sub">Aquí tienes cómo entrar a AstroGestion y qué hacer primero para vender, controlar el inventario y ver tu ganancia real.</p>
+  <p class="e-ref" hidden>Tu número de pedido: <b></b></p>
+</div></div>
+
+<section aria-labelledby="t-acceso"><div class="e-wrap">
+  <p class="e-kicker">Paso a paso</p>
+  <h2 id="t-acceso">Cómo entras a AstroGestion</h2>
+  <div class="e-modos" role="group" aria-label="Cómo lo vas a usar">
+    <button type="button" value="nube" aria-pressed="true">En la nube</button>
+    <button type="button" value="descarga" aria-pressed="false">Instalado</button>
+  </div>
+  <ol class="e-pasos" data-modo="nube">
+    <li><b>Confirmamos tu pago</b><p>En cuanto TropiPay nos avisa, preparamos tu AstroGestion en la nube.</p></li>
+    <li><b>Te llega tu acceso</b><p>Tu usuario y tu contraseña, por WhatsApp o por correo.</p></li>
+    <li><b>Entras y listo</b><p>Desde el navegador. No hay nada que instalar.</p></li>
+  </ol>
+  <ol class="e-pasos" data-modo="descarga">
+    <li><b>Descarga AstroGestion</b><p>Con el botón que aparece aquí debajo cuando se confirma tu pago, o con el enlace que te mandamos.</p></li>
+    <li><b>Instálalo</b><p>En la computadora de tu negocio. Funciona sin internet, en tu red local.</p></li>
+    <li><b>Actívalo</b><p>Con la clave de licencia que te mandamos por WhatsApp o por correo.</p></li>
+  </ol>
+  <div data-modo="descarga">
+    <a class="e-btn" data-descarga hidden href="#">Descargar AstroGestion</a>
+    <p class="e-nota" data-sin-descarga>El instalador y tu clave de licencia te llegan por WhatsApp o por correo en cuanto confirmamos tu pago.</p>
+  </div>
+</div></section>
+
+<section aria-labelledby="t-guia"><div class="e-wrap">
+  <p class="e-kicker">Dentro del sistema</p>
+  <h2 id="t-guia">Qué hacer primero</h2>
+  <ol class="e-guia">
+    <li class="solo"><div><h3>Tus productos</h3><p>Carga lo que vendes, con su stock mínimo: el sistema te avisa cuando un producto llega a ese mínimo.</p></div></li>
+    <li class="solo"><div><h3>Tu mercancía</h3><p>Registra las entradas y las transferencias entre almacén y venta.</p></div></li>
+    <li><div><h3>Tu equipo</h3><p>Crea a tus empleados con su rol: Administrador, Económico o Vendedor. Cada uno ve solo su parte.</p></div><figure><img src="/productos/astrogestion/permisos.webp" alt="Roles y permisos: Administrador, Económico y Vendedor" loading="lazy" width="1600" height="825"></figure></li>
+    <li><div><h3>Tu primera venta</h3><p>Arma el pedido en pocos pasos, con descuentos o aumentos si hacen falta.</p></div><figure><img src="/productos/astrogestion/ventas.webp" alt="Pantalla de ventas con nuevo pedido y ventas del día" loading="lazy" width="1600" height="825"></figure></li>
+    <li><div><h3>Gastos y cierre</h3><p>Anota gastos y merma, y cierra la caja de cada turno con sus números.</p></div><figure><img src="/productos/astrogestion/analisis-gastos.webp" alt="Gastos por tipo, evolución de la merma y ventas por vendedor y forma de pago" loading="lazy" width="1600" height="825"></figure></li>
+    <li><div><h3>Tu ganancia</h3><p>Mira ingresos y ganancia por día, y las ventas por vendedor, por hora y por forma de pago.</p></div><figure><img src="/productos/astrogestion/analisis.webp" alt="Tendencia de ingresos y ganancia, ventas por día y por hora" loading="lazy" width="1600" height="825"></figure></li>
+  </ol>
+</div></section>
+
+
+
+<section><div class="e-wrap"><div class="e-fin">
+  <h2>¿Te atascas en algo?</h2>
+  <p>Escríbenos y lo vemos contigo: te ayudamos a cargar tus productos.</p>
+  <a class="e-btn" data-ayuda href="https://wa.me/50769469760">Escribir por WhatsApp</a>
+  <p style="font-size:15px;margin-top:10px">O al correo <a href="mailto:almanac.dev.tech@gmail.com?subject=AstroGestion">almanac.dev.tech@gmail.com</a></p>
+</div></div></section>
+</main>
+
+<footer class="e-pie"><div class="e-wrap">AstroGestion es un producto de <a href="https://almanac-tech.pages.dev/">Almanac</a>.</div></footer>
+<script src="/tienda/empezar.js" data-producto="astrogestion" data-nombre="AstroGestion" defer></script>
+</body>
+</html>

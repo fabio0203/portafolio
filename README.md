@@ -74,10 +74,13 @@ export default defineConfig([
 
 ## Productos (SaaS) y cobro con TropiPay
 
-- Páginas: `/productos`, `/productos/astrogestion`, `/productos/fitmanager`, `/gracias`.
+- Cada producto tiene su landing en `public/<producto>/` con sección de precio y botón de compra (`public/tienda/comprar.js`, común a todas), y su página de después del pago en `public/<producto>/empezar/` (pasos para entrar, primeros pasos y descarga; estructura común en `public/tienda/empezar.css` y `empezar.js`).
+- Recorrido: botón "Empezar ahora" → pedido (nube o instalado, nombre, correo, WhatsApp) → `/api/checkout` → TropiPay → `<producto>/empezar/?ref=…`, que pregunta a `/api/pedido` si el pago ya está confirmado. Si el cobro con tarjeta no está activo o falla, el pedido sigue por WhatsApp y queda en Web Leads.
+- Precios vigentes (5-12-2026): FitManager 20 USD/mes, AstroGestion 29 USD/mes. `GET /api/checkout` los publica para las landings.
 - Textos: `src/data/productos.ts`. Precios (USD): `src/data/precios.ts` (`null` = "Precio a consultar", el botón abre WhatsApp).
 - Cobro: funciones de Cloudflare Pages en `functions/api/` (`checkout` crea el enlace de pago, `tropipay` recibe la notificación y verifica la firma).
 - Variables en Cloudflare Pages → Settings → Variables and Secrets (como **Secret**):
   - `TROPIPAY_CLIENT_ID`, `TROPIPAY_CLIENT_SECRET` (TropiPay → Aplicaciones y credenciales)
   - `TROPIPAY_ENTORNO` = `pruebas` para el sandbox; vacío o `produccion` para cobrar de verdad
+  - `DESCARGA_FITMANAGER`, `DESCARGA_ASTROGESTION`: enlace del instalador de cada producto. Solo se entrega a pedidos pagados; no va en el repositorio porque es público.
   - `APPS_SCRIPT_URL` (la /exec del panel) y `APPS_SCRIPT_CLAVE` (la misma CLAVE del Apps Script) → las ventas llegan a "Web Ventas" y a Alfred.
