@@ -226,7 +226,7 @@
     <div>
       <p class="kicker">Precio</p>
       <h2 class="display" id="t-precio">Un precio. <span>Todo el sistema.</span></h2>
-      <p class="lead">Lo pides aquí mismo, en un minuto. ¿Prefieres hablar antes? Escríbenos por <a data-wa="precio" href="https://wa.me/50769469760">WhatsApp</a> o a <a href="mailto:almanac.dev.tech@gmail.com?subject=FitManager">almanac.dev.tech@gmail.com</a>.</p>
+      <p class="lead">Lo pides aquí mismo, en un minuto. ¿Prefieres hablar antes? Escríbenos por <a data-wa="precio" href="https://wa.me/50769469760">WhatsApp</a> a <a href="mailto:almanac.dev.tech@gmail.com?subject=FitManager">almanac.dev.tech@gmail.com</a>, o <button type="button" class="enlace" data-agendar="FitManager">agenda una videollamada</button> y te lo enseñamos en directo.</p>
     </div>
     <div class="ticket">
       <p class="tag-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Suscripción mensual</p>
@@ -266,7 +266,7 @@
       <details><summary>¿En la nube o instalado?</summary><p>Tú eliges. En la nube entras desde el navegador o el móvil. Instalado, lo descargas y lo activas con tu clave de licencia.</p></details>
       <details><summary>¿Sirve para varios entrenadores?</summary><p>Sí. Registras a tu personal y asignas cada cliente a su entrenador.</p></details>
       <details><summary>¿Cuánto cuesta?</summary><p>20 USD al mes, con todos los módulos, en la nube o instalado.</p></details>
-      <details><summary>¿Cómo pago?</summary><p>Con tarjeta, a través de TropiPay. Lo pides en esta página y, si hace falta, lo terminamos contigo por WhatsApp.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Lo pides en esta página y cuadramos el pago contigo por WhatsApp.</p></details>
       <details><summary>¿Quién me ayuda a empezar?</summary><p>Nosotros. Te escribimos por correo o WhatsApp con tu acceso y te ayudamos a cargar tus planes y clientes.</p></details>
     </div>
   </div>
@@ -280,6 +280,7 @@
     <div class="row">
       <button type="button" class="btn btn-white" data-comprar="cierre">Empezar por $<span data-precio>20</span> al mes</button>
       <a class="btn btn-line" data-wa="cierre" href="https://wa.me/50769469760"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir una demo</a>
+      <button type="button" class="btn btn-line" data-agendar="FitManager">Agendar videollamada</button>
     </div>
   </div>
 </section>
@@ -295,6 +296,7 @@
 <div class="mbar"><a class="btn btn-line" data-wa="barra_movil" href="https://wa.me/50769469760"><svg aria-hidden="true"><use href="#i-wa"/></svg>Demo</a><button type="button" class="btn btn-red" data-comprar="barra_movil">Empezar · $<span data-precio>20</span>/mes</button></div>
 
 <script src="fm.js" defer></script>
+<script src="/agenda/agenda.js" defer></script>
 <script src="/tienda/comprar.js" data-producto="fitmanager" data-nombre="FitManager" data-precio="20" defer></script>
 </body>
 </html>
