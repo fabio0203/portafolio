@@ -189,6 +189,35 @@ export function ContactModal() {
                   →
                 </span>
               </a>
+
+              {/* Videollamada: abre la agenda común (public/agenda/agenda.js) */}
+              <button
+                type="button"
+                data-agendar={siteData.ui.videollamadaTema}
+                onClick={() => { registrarEvento('clic_videollamada', 'modal'); setTimeout(closeModal, 0) }}
+                className="flex items-center gap-4 p-4 rounded-xl transition-all duration-200 text-left cursor-pointer"
+                style={{ background: 'var(--color-surface-2)', border: '1px solid var(--color-border)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--color-accent)' }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--color-border)' }}
+              >
+                <div
+                  className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-base"
+                  style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.25)' }}
+                >
+                  📅
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="text-sm font-semibold" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text)' }}>
+                    {siteData.ui.videollamada}
+                  </span>
+                  <span className="text-xs" style={{ color: 'var(--color-muted)' }}>
+                    {siteData.ui.videollamadaTexto}
+                  </span>
+                </div>
+                <span className="ml-auto shrink-0 text-sm" style={{ color: 'var(--color-accent)' }}>
+                  →
+                </span>
+              </button>
             </div>
           </motion.div>
         </>

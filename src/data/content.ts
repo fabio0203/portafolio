@@ -245,6 +245,9 @@ const es = {
     modalTitle: '¿Cómo prefieres contactarnos?',
     modalText: 'Respondemos rápido y sin compromiso.',
     emailSubject: 'Web de Almanac',
+    videollamada: 'Agendar videollamada',
+    videollamadaTexto: 'Elige día y hora, sin compromiso.',
+    videollamadaTema: '',
   },
 }
 
@@ -401,6 +404,9 @@ const en: SiteData = {
     modalTitle: 'How would you like to reach us?',
     modalText: 'We reply fast, no strings attached.',
     emailSubject: 'Almanac website',
+    videollamada: 'Book a video call',
+    videollamadaTexto: 'Pick a day and a time, no strings attached.',
+    videollamadaTema: '',
   },
 }
 

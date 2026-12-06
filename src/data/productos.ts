@@ -58,7 +58,7 @@ const es: Record<ProductoId, Producto> = {
     resenas: [],
     faq: [
       { p: '¿En la nube o instalado?', r: 'Tú eliges. En la nube entras desde el navegador, sin instalar nada. Instalado, lo descargas en tu ordenador y lo activas con tu clave de licencia.' },
-      { p: '¿Cómo pago?', r: 'Con tarjeta, de forma segura a través de TropiPay. Pagas el plan que elijas y listo.' },
+      { p: '¿Cómo pago?', r: 'Lo cuadramos contigo por WhatsApp al hacer tu pedido.' },
       { p: '¿Qué pasa después de pagar?', r: 'Te escribimos por correo o WhatsApp con tu acceso (usuario en la nube o enlace de descarga y clave) y te ayudamos a cargar tus productos.' },
       { p: '¿Puedo usarlo con varios empleados?', r: 'Sí. Cada usuario tiene su rol y solo ve los módulos que le permites.' },
     ],
@@ -88,7 +88,7 @@ const es: Record<ProductoId, Producto> = {
     resenas: [],
     faq: [
       { p: '¿En la nube o instalado?', r: 'Tú eliges. En la nube entras desde el navegador o el móvil. Instalado, lo descargas y lo activas con tu clave de licencia.' },
-      { p: '¿Cómo pago?', r: 'Con tarjeta, de forma segura a través de TropiPay.' },
+      { p: '¿Cómo pago?', r: 'Lo cuadramos contigo por WhatsApp al hacer tu pedido.' },
       { p: '¿Qué pasa después de pagar?', r: 'Te escribimos por correo o WhatsApp con tu acceso y te ayudamos a cargar tus planes y clientes.' },
       { p: '¿Sirve para varios entrenadores?', r: 'Sí. Registras a tu personal y asignas cada cliente a su entrenador.' },
     ],
@@ -119,7 +119,7 @@ const en: Record<ProductoId, Producto> = {
     ]),
     faq: [
       { p: 'Cloud or installed?', r: 'Your choice. In the cloud you use it from the browser, nothing to install. Installed, you download it and activate it with your license key.' },
-      { p: 'How do I pay?', r: 'By card, securely through TropiPay.' },
+      { p: 'How do I pay?', r: 'We arrange it with you on WhatsApp when you order.' },
       { p: 'What happens after I pay?', r: 'We reach out by email or WhatsApp with your access (cloud user, or download link and key) and help you load your products.' },
       { p: 'Can several employees use it?', r: 'Yes. Each user has a role and only sees the modules you allow.' },
     ],
@@ -146,7 +146,7 @@ const en: Record<ProductoId, Producto> = {
     ]),
     faq: [
       { p: 'Cloud or installed?', r: 'Your choice. Cloud works from any browser or phone. Installed, you download it and activate it with your license key.' },
-      { p: 'How do I pay?', r: 'By card, securely through TropiPay.' },
+      { p: 'How do I pay?', r: 'We arrange it with you on WhatsApp when you order.' },
       { p: 'What happens after I pay?', r: 'We reach out by email or WhatsApp with your access and help you load your plans and members.' },
       { p: 'Does it work with several trainers?', r: 'Yes. Add your staff and assign each member to a trainer.' },
     ],

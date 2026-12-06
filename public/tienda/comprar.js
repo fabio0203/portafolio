@@ -46,9 +46,9 @@
   /* ── Estilos: heredan la identidad de la landing por variables (--tc-acento, --tc-titulo, --tc-texto) ── */
   var css = document.createElement('style');
   css.textContent =
-    '.tc{border:0;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:18px;background:#fff;color:#16130f;font:400 16px/1.5 var(--tc-texto,system-ui,sans-serif);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:auto}' +
+    '.tc{border:0;padding:0;margin:auto;position:fixed;inset:0;height:fit-content;box-sizing:border-box;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:18px;background:#fff;color:#16130f;font:400 16px/1.5 var(--tc-texto,system-ui,sans-serif);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:auto}' +
     '.tc::backdrop{background:rgba(12,10,8,.62)}' +
-    '.tc form{padding:26px clamp(18px,5vw,34px) 28px;display:grid;gap:18px}' +
+    '.tc *{box-sizing:border-box}.tc form{padding:26px clamp(18px,5vw,34px) 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.tc form>*{min-width:0}' +
     '.tc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}' +
     '.tc h2{margin:0;font:var(--tc-titulo,800 1.9rem/1.05 system-ui,sans-serif);letter-spacing:var(--tc-tracking,0)}' +
     '.tc-precio{margin:6px 0 0;color:#5d574f}.tc-precio b{color:#16130f;font-size:1.15rem}' +
@@ -103,7 +103,7 @@
     porWa.hidden = !pagos;
     nota.textContent = pagos
       ? 'Pago seguro con tarjeta a través de TropiPay. Al terminar verás cómo empezar.'
-      : 'Te confirmamos el pedido por WhatsApp y te pasamos el enlace de pago.';
+      : 'Te confirmamos el pedido por WhatsApp y cuadramos el pago contigo.';
   }
   function decir(t) { aviso.textContent = t; aviso.hidden = !t; }
   function abrir(desde) {

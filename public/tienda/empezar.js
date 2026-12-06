@@ -57,6 +57,6 @@
     if (intentos < 18) { setTimeout(mirar, 5000); return; }
     poner('tarde', 'Aún no nos llega la confirmación. No pagues otra vez: escríbenos con tu número de pedido.');
   }
-  poner('esperando', 'Confirmando tu pago con TropiPay…');
+  poner('esperando', 'Confirmando tu pago…');
   mirar();
 })();

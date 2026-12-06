@@ -9,6 +9,11 @@
   --color-text:        #f0ede8;
   --color-muted:       #6b6b6b;
   --color-accent:      #D4AF37;
+  /* Agenda de videollamadas (public/agenda/agenda.js) */
+  --tc-acento: #D4AF37;
+  --tc-acento-ink: #111111;
+  --tc-texto: var(--font-body, Inter, system-ui, sans-serif);
+  --tc-titulo: 700 1.6rem/1.15 var(--font-display, Syne, system-ui, sans-serif);
   --color-accent-dim:  #b8952a;
 
   --font-display: 'Syne', sans-serif;

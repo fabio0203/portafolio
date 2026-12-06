@@ -10,6 +10,10 @@ export type EntregaId = 'nube' | 'descarga'
 
 export const MONEDA = 'USD'
 
+/** Cobro con tarjeta en la web. Apagado hasta que exista la cuenta de empresa de TropiPay (decisión de Fabio, 6-12-2026):
+ *  mientras tanto todo pedido se cierra por WhatsApp. Para encenderlo: true, y las credenciales en Cloudflare. */
+export const PAGO_EN_LINEA = false
+
 // Precios decididos por Fabio el 5-12-2026 (suscripción mensual). El plan anual sigue sin precio.
 export const PRECIOS: Record<ProductoId, Record<PlanId, number | null>> = {
   astrogestion: { mensual: 29, anual: null },

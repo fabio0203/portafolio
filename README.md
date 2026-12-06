@@ -76,6 +76,8 @@ export default defineConfig([
 
 - Cada producto tiene su landing en `public/<producto>/` con sección de precio y botón de compra (`public/tienda/comprar.js`, común a todas), y su página de después del pago en `public/<producto>/empezar/` (pasos para entrar, primeros pasos y descarga; estructura común en `public/tienda/empezar.css` y `empezar.js`).
 - Recorrido: botón "Empezar ahora" → pedido (nube o instalado, nombre, correo, WhatsApp) → `/api/checkout` → TropiPay → `<producto>/empezar/?ref=…`, que pregunta a `/api/pedido` si el pago ya está confirmado. Si el cobro con tarjeta no está activo o falla, el pedido sigue por WhatsApp y queda en Web Leads.
+- **Cobro en línea apagado (6-12-2026):** `PAGO_EN_LINEA = false` en `src/data/precios.ts`. Todo pedido se cierra por WhatsApp hasta que exista la cuenta de empresa de TropiPay; entonces se pone en `true`.
+- **Agenda de videollamadas:** `public/agenda/agenda.js`, común a la web y a las landings. Cualquier elemento con `data-agendar="tema"` la abre. Pide las horas libres al Apps Script del panel (`GET ?accion=huecos`) y agenda con `web_cita`. Si la agenda no contesta, ofrece WhatsApp.
 - Precios vigentes (5-12-2026): FitManager 20 USD/mes, AstroGestion 29 USD/mes. `GET /api/checkout` los publica para las landings.
 - Textos: `src/data/productos.ts`. Precios (USD): `src/data/precios.ts` (`null` = "Precio a consultar", el botón abre WhatsApp).
 - Cobro: funciones de Cloudflare Pages en `functions/api/` (`checkout` crea el enlace de pago, `tropipay` recibe la notificación y verifica la firma).
