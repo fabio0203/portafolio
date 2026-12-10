@@ -1,5 +1,6 @@
 // Paquetes de Almanac: tres niveles (bueno · mejor · el mejor).
-// Sin precios: cada presupuesto se hace a la medida del negocio a partir de unas preguntas de sí o no.
+// Cada presupuesto se hace a la medida del negocio a partir de unas preguntas de sí o no.
+// Desde el 10-12-2026 se enseña el precio mínimo de un proyecto a medida y el formulario pide el presupuesto (src/data/precios.ts).
 
 export type IdPaquete = 'web' | 'sistema' | 'completo'
 
@@ -55,6 +56,18 @@ interface TextosPaquetes {
   noGracias: string
   volver: string
   mensajeWhatsApp: (paquete: string) => string
+  // Precio mínimo y presupuesto
+  minimo: (min: string) => string
+  minimoMenos: (desde: number) => string
+  verSistemas: string
+  invertir: string
+  invertirAyuda: string
+  menosDe: (n: string) => string
+  entre: (a: string, b: string) => string
+  masDe: (n: string) => string
+  faltaInvertir: string
+  notaMenos: (min: string, desde: number) => string
+  etiquetaPresupuesto: string
 }
 
 const es: { textos: TextosPaquetes; paquetes: Paquete[] } = {
@@ -92,6 +105,17 @@ const es: { textos: TextosPaquetes; paquetes: Paquete[] } = {
     noGracias: 'No, gracias',
     volver: 'Volver al formulario',
     mensajeWhatsApp: (p) => `Hola Almanac, quiero un presupuesto del paquete "${p}"`,
+    minimo: (min) => `Proyectos a medida desde ${min} USD.`,
+    minimoMenos: (d) => `¿Tu presupuesto es menor? Tenemos sistemas listos desde ${d} USD al mes.`,
+    verSistemas: 'Ver sistemas listos',
+    invertir: '¿Cuánto quieres invertir en este proyecto?',
+    invertirAyuda: 'En dólares (USD). Así te proponemos algo que encaje.',
+    menosDe: (n) => `Menos de ${n}`,
+    entre: (a, b) => `${a} a ${b}`,
+    masDe: (n) => `Más de ${n}`,
+    faltaInvertir: 'Elige cuánto quieres invertir para continuar.',
+    notaMenos: (min, d) => `Los proyectos a medida empiezan en ${min} USD. Con menos presupuesto, lo que mejor te sirve son nuestros sistemas listos, desde ${d} USD al mes. Si prefieres, envíanos igual tu solicitud y lo vemos contigo.`,
+    etiquetaPresupuesto: 'Presupuesto',
   },
   paquetes: [
     {
@@ -189,6 +213,17 @@ const en: typeof es = {
     noGracias: 'No, thanks',
     volver: 'Back to the form',
     mensajeWhatsApp: (p) => `Hi Almanac, I’d like a quote for the "${p}" package`,
+    minimo: (min) => `Custom projects from ${min} USD.`,
+    minimoMenos: (d) => `Smaller budget? We have ready-made systems from ${d} USD a month.`,
+    verSistemas: 'See ready-made systems',
+    invertir: 'How much do you want to invest in this project?',
+    invertirAyuda: 'In US dollars. It helps us propose something that fits.',
+    menosDe: (n) => `Under ${n}`,
+    entre: (a, b) => `${a} to ${b}`,
+    masDe: (n) => `Over ${n}`,
+    faltaInvertir: 'Choose how much you want to invest to continue.',
+    notaMenos: (min, d) => `Custom projects start at ${min} USD. With a smaller budget, our ready-made systems, from ${d} USD a month, will serve you best. If you prefer, send your request anyway and we’ll look at it with you.`,
+    etiquetaPresupuesto: 'Budget',
   },
   paquetes: [
     {

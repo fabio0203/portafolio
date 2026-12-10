@@ -4,6 +4,7 @@ import { useLang } from '../../i18n/LangContext'
 import { PAQUETES, type Paquete } from '../../data/paquetes'
 import { config, whatsappHref } from '../../data/content'
 import { enviarSolicitud, refContacto, registrarContacto, registrarEvento } from '../../lib/track'
+import { PROYECTO_MINIMO_USD, TRAMOS_PRESUPUESTO_USD, PRODUCTO_DESDE_USD, miles } from '../../data/precios'
 
 type Paso = 'preguntas' | 'datos' | 'ok' | 'rescate'
 type Respuestas = Record<string, boolean | undefined>
@@ -20,13 +21,15 @@ export function PresupuestoModal({ paquete, onClose }: { paquete: Paquete | null
   const [resp, setResp] = useState<Respuestas>({})
   const [d, setD] = useState({ negocio: '', web: '', nombre: '', telefono: '', correo: '', trampa: '' })
   const [aviso, setAviso] = useState('')
+  // Tramo de presupuesto elegido: -1 = sin elegir, 0 = menos del mínimo, 1… = tramos siguientes
+  const [tramo, setTramo] = useState(-1)
   const [enviando, setEnviando] = useState(false)
   const ref = refContacto()
 
   // Cada vez que se abre un paquete, se empieza de cero
   useEffect(() => {
     if (!paquete) return
-    setPaso('preguntas'); setResp({}); setAviso(''); setEnviando(false)
+    setPaso('preguntas'); setResp({}); setAviso(''); setEnviando(false); setTramo(-1)
     setD({ negocio: '', web: '', nombre: '', telefono: '', correo: '', trampa: '' })
   }, [paquete])
 
@@ -46,9 +49,21 @@ export function PresupuestoModal({ paquete, onClose }: { paquete: Paquete | null
 
   if (!paquete) return <AnimatePresence />
 
-  const resumen = paquete.preguntas
-    .filter((q) => resp[q.id] !== undefined)
-    .map((q) => `${q.texto} ${resp[q.id] ? t.si : t.no}`)
+  // Tramos: menos del mínimo, entre cada par de cortes y más del último corte
+  const cortes = TRAMOS_PRESUPUESTO_USD.map((n) => miles(n, lang))
+  const tramos = [
+    t.menosDe(cortes[0]),
+    ...cortes.slice(0, -1).map((c, k) => t.entre(c, cortes[k + 1])),
+    t.masDe(cortes[cortes.length - 1]),
+  ]
+  const textoTramo = tramo >= 0 ? `${t.etiquetaPresupuesto}: ${tramos[tramo]} USD` : ''
+
+  const resumen = [
+    ...paquete.preguntas
+      .filter((q) => resp[q.id] !== undefined)
+      .map((q) => `${q.texto} ${resp[q.id] ? t.si : t.no}`),
+    ...(textoTramo ? [textoTramo] : []),
+  ]
   const tieneWeb = resp.tieneWeb === true
 
   const textoWhatsApp = `${t.mensajeWhatsApp(paquete.nombre)} (ref ${ref}).` +
@@ -171,9 +186,43 @@ export function PresupuestoModal({ paquete, onClose }: { paquete: Paquete | null
                   </div>
                 ))}
               </div>
+              <div className="flex flex-col gap-2 pt-3" style={{ borderTop: '1px solid var(--color-border)' }}>
+                <span className="text-sm leading-snug" style={{ color: 'var(--color-text)' }}>{t.invertir}</span>
+                <span className="text-xs" style={{ color: 'var(--color-muted)' }}>{t.invertirAyuda}</span>
+                <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t.invertir}>
+                  {tramos.map((txt, k) => (
+                    <button
+                      key={txt}
+                      type="button"
+                      role="radio"
+                      aria-checked={tramo === k}
+                      onClick={() => { setTramo(k); setAviso(''); registrarEvento('presupuesto_tramo', String(k)) }}
+                      className="rounded-xl px-3 text-sm font-semibold cursor-pointer"
+                      style={{
+                        minHeight: 44,
+                        background: tramo === k ? 'var(--color-accent)' : 'var(--color-surface-2)',
+                        color: tramo === k ? '#000' : 'var(--color-text)',
+                        border: `1px solid ${tramo === k ? 'var(--color-accent)' : 'var(--color-border)'}`,
+                      }}
+                    >
+                      {txt}
+                    </button>
+                  ))}
+                </div>
+                {tramo === 0 && (
+                  <p className="text-xs leading-relaxed" style={{ color: 'var(--color-muted)' }}>
+                    {t.notaMenos(miles(PROYECTO_MINIMO_USD, lang), PRODUCTO_DESDE_USD)}{' '}
+                    <a href="#nuestros-productos" onClick={onClose} className="underline underline-offset-4" style={{ color: 'var(--color-accent)' }}>{t.verSistemas}</a>
+                  </p>
+                )}
+                {aviso && <p className="text-xs" style={{ color: '#e8a33d' }} role="status">{aviso}</p>}
+              </div>
               <button
                 type="button"
-                onClick={() => { registrarEvento('presupuesto_paso2', paquete.id); setPaso('datos') }}
+                onClick={() => {
+                  if (tramo < 0) { setAviso(t.faltaInvertir); return }
+                  setAviso(''); registrarEvento('presupuesto_paso2', paquete.id); setPaso('datos')
+                }}
                 className="w-full rounded-full text-sm font-semibold cursor-pointer"
                 style={{ minHeight: 48, background: 'var(--color-accent)', color: '#000', fontFamily: 'var(--font-display)' }}
               >

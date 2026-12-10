@@ -4,6 +4,7 @@ import { useLang } from '../../i18n/LangContext'
 import { PAQUETES, type Paquete } from '../../data/paquetes'
 import { registrarEvento } from '../../lib/track'
 import { PresupuestoModal } from '../ui/PresupuestoModal'
+import { PROYECTO_MINIMO_USD, PRODUCTO_DESDE_USD, miles } from '../../data/precios'
 
 /* Tres niveles al estilo Johnnie Walker (rojo · negro · azul):
    el del medio es el que más conviene y se destaca; el tercero es el exclusivo y sirve de ancla. */
@@ -32,7 +33,12 @@ export function Packages() {
         >
           {t.titulo} <span style={{ color: 'var(--color-muted)' }}>{t.titulo2}</span>
         </h2>
-        <p className="mt-4 mb-12 max-w-2xl text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>{t.nota}</p>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>{t.nota}</p>
+        <p className="mt-4 mb-12 max-w-2xl text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
+          <strong style={{ color: 'var(--color-accent)', fontFamily: 'var(--font-display)' }}>{t.minimo(miles(PROYECTO_MINIMO_USD, lang))}</strong>{' '}
+          {t.minimoMenos(PRODUCTO_DESDE_USD)}{' '}
+          <a href="#nuestros-productos" className="underline underline-offset-4" style={{ color: 'var(--color-text)' }}>{t.verSistemas}</a>
+        </p>
       </SectionReveal>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:items-stretch">

@@ -35,3 +35,15 @@ export const NOMBRES: Record<ProductoId, string> = {
   astrogestion: 'AstroGestion',
   fitmanager: 'FitManager',
 }
+
+// ─── PROYECTOS A MEDIDA ──────────────────────────────────────────────
+// Precio mínimo público de un proyecto a medida (decisión de Fabio, 10-12-2026).
+// Lo enseñan la sección de paquetes y el formulario de presupuesto. Los tramos del formulario salen de aquí.
+export const PROYECTO_MINIMO_USD = 5000
+export const TRAMOS_PRESUPUESTO_USD = [PROYECTO_MINIMO_USD, 10000, 25000] as const
+
+/** El producto más barato, para ofrecerlo a quien tiene menos presupuesto que el mínimo. */
+export const PRODUCTO_DESDE_USD = Math.min(...Object.values(PRECIOS).map((x) => x.mensual ?? Infinity))
+
+/** 5000 → "5.000" en español y "5,000" en inglés. */
+export const miles = (n: number, lang: 'es' | 'en') => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'es' ? '.' : ',')
