@@ -14,7 +14,7 @@ const estiloCampo = { background: 'var(--color-surface-2)', border: '1px solid v
 
 /** Formulario de presupuesto en dos pasos (preguntas de sí o no y datos de contacto),
  *  con rescate por WhatsApp o correo si la persona lo cierra sin terminar. */
-export function PresupuestoModal({ paquete, onClose }: { paquete: Paquete | null; onClose: () => void }) {
+export function PresupuestoModal({ paquete, onClose, tramoInicial = -1 }: { paquete: Paquete | null; onClose: () => void; tramoInicial?: number }) {
   const { lang } = useLang()
   const t = PAQUETES[lang].textos
   const [paso, setPaso] = useState<Paso>('preguntas')
@@ -23,15 +23,19 @@ export function PresupuestoModal({ paquete, onClose }: { paquete: Paquete | null
   const [aviso, setAviso] = useState('')
   // Tramo de presupuesto elegido: -1 = sin elegir, 0 = menos del mínimo, 1… = tramos siguientes
   const [tramo, setTramo] = useState(-1)
+  // Lo que la persona necesita, con sus palabras. Obligatorio si su presupuesto es menor que el mínimo.
+  const [necesita, setNecesita] = useState('')
   const [enviando, setEnviando] = useState(false)
   const ref = refContacto()
+  // Entró por "Contar lo que necesito": no hay paquete elegido, solo su idea y su presupuesto
+  const modoIdea = tramoInicial === 0
 
   // Cada vez que se abre un paquete, se empieza de cero
   useEffect(() => {
     if (!paquete) return
-    setPaso('preguntas'); setResp({}); setAviso(''); setEnviando(false); setTramo(-1)
+    setPaso('preguntas'); setResp({}); setAviso(''); setEnviando(false); setTramo(tramoInicial); setNecesita('')
     setD({ negocio: '', web: '', nombre: '', telefono: '', correo: '', trampa: '' })
-  }, [paquete])
+  }, [paquete, tramoInicial])
 
   const pedirCierre = () => {
     if (paso === 'ok' || paso === 'rescate') return onClose()
@@ -59,17 +63,19 @@ export function PresupuestoModal({ paquete, onClose }: { paquete: Paquete | null
   const textoTramo = tramo >= 0 ? `${t.etiquetaPresupuesto}: ${tramos[tramo]} USD` : ''
 
   const resumen = [
-    ...paquete.preguntas
+    ...(modoIdea ? [] : paquete.preguntas)
       .filter((q) => resp[q.id] !== undefined)
       .map((q) => `${q.texto} ${resp[q.id] ? t.si : t.no}`),
     ...(textoTramo ? [textoTramo] : []),
+    ...(necesita.trim() ? [`${t.etiquetaNecesidad}: ${necesita.trim()}`] : []),
   ]
   const tieneWeb = resp.tieneWeb === true
 
-  const textoWhatsApp = `${t.mensajeWhatsApp(paquete.nombre)} (ref ${ref}).` +
+  const saludo = modoIdea ? t.ideaWhatsApp : t.mensajeWhatsApp(paquete.nombre)
+  const textoWhatsApp = `${saludo} (ref ${ref}).` +
     (resumen.length ? `\n${resumen.join('\n')}` : '') +
     (d.negocio ? `\n${t.negocio}: ${d.negocio}` : '')
-  const correoHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${config.email}&su=${encodeURIComponent(`${t.mensajeWhatsApp(paquete.nombre)} · ref ${ref}`)}&body=${encodeURIComponent(resumen.join('\n'))}`
+  const correoHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${config.email}&su=${encodeURIComponent(`${saludo} · ref ${ref}`)}&body=${encodeURIComponent(resumen.join('\n'))}`
 
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -83,10 +89,10 @@ export function PresupuestoModal({ paquete, onClose }: { paquete: Paquete | null
       web: d.web.trim(),
       correo: d.correo.trim(),
       telefono: d.telefono.trim(),
-      necesidad: `Presupuesto «${paquete.nombre}». ${resumen.join(' · ')}`,
+      necesidad: `${modoIdea ? t.ideaEtiqueta : `Presupuesto «${paquete.nombre}»`}. ${resumen.join(' · ')}`,
       idiomaForm: lang,
       tipo: 'presupuesto',
-      paquete: paquete.nombre,
+      paquete: modoIdea ? t.ideaEtiqueta : paquete.nombre,
     })
     setEnviando(false)
     if (ok || !config.apiWeb) {
@@ -148,9 +154,9 @@ export function PresupuestoModal({ paquete, onClose }: { paquete: Paquete | null
           </button>
 
           <div className="pr-10">
-            <span className="text-xs font-medium tracking-[0.2em] uppercase" style={{ color: 'var(--color-accent)' }}>{paquete.nivel}</span>
+            {!modoIdea && <span className="text-xs font-medium tracking-[0.2em] uppercase" style={{ color: 'var(--color-accent)' }}>{paquete.nivel}</span>}
             <h3 id="presupuesto-titulo" className="mt-1 leading-tight" style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.4rem', color: 'var(--color-text)' }}>
-              {paso === 'rescate' ? t.rescateTitulo : paso === 'ok' ? t.okTitulo : paquete.nombre}
+              {paso === 'rescate' ? t.rescateTitulo : paso === 'ok' ? t.okTitulo : modoIdea ? t.ideaTitulo : paquete.nombre}
             </h3>
           </div>
 
@@ -164,9 +170,9 @@ export function PresupuestoModal({ paquete, onClose }: { paquete: Paquete | null
 
           {paso === 'preguntas' && (
             <>
-              <p className="text-sm" style={{ color: 'var(--color-muted)' }}>{t.paso1}</p>
+              <p className="text-sm" style={{ color: 'var(--color-muted)' }}>{modoIdea ? t.ideaPaso1 : t.paso1}</p>
               <div className="flex flex-col gap-3">
-                {paquete.preguntas.map((q) => (
+                {(modoIdea ? [] : paquete.preguntas).map((q) => (
                   <div key={q.id} className="flex items-center justify-between gap-3">
                     <span className="text-sm leading-snug" style={{ color: 'var(--color-text)' }}>{q.texto}</span>
                     <div className="flex shrink-0 rounded-full p-1" style={{ background: 'var(--color-surface-2)', border: '1px solid var(--color-border)' }} role="group" aria-label={q.texto}>
@@ -215,12 +221,25 @@ export function PresupuestoModal({ paquete, onClose }: { paquete: Paquete | null
                     <a href="#nuestros-productos" onClick={onClose} className="underline underline-offset-4" style={{ color: 'var(--color-accent)' }}>{t.verSistemas}</a>
                   </p>
                 )}
+                <label className="flex flex-col gap-1.5 pt-2">
+                  <span className="text-sm leading-snug" style={{ color: 'var(--color-text)' }}>{t.queNecesitas}</span>
+                  <textarea
+                    className={campo}
+                    style={{ ...estiloCampo, minHeight: 84, paddingTop: 12, paddingBottom: 12, resize: 'vertical' }}
+                    value={necesita}
+                    onChange={(e) => { setNecesita(e.target.value.slice(0, 500)); setAviso('') }}
+                    placeholder={t.queNecesitasEj}
+                    rows={3}
+                    maxLength={500}
+                  />
+                </label>
                 {aviso && <p className="text-xs" style={{ color: '#e8a33d' }} role="status">{aviso}</p>}
               </div>
               <button
                 type="button"
                 onClick={() => {
                   if (tramo < 0) { setAviso(t.faltaInvertir); return }
+                  if ((tramo === 0 || modoIdea) && necesita.trim().length < 5) { setAviso(t.faltaNecesidad); return }
                   setAviso(''); registrarEvento('presupuesto_paso2', paquete.id); setPaso('datos')
                 }}
                 className="w-full rounded-full text-sm font-semibold cursor-pointer"

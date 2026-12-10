@@ -67,6 +67,15 @@ interface TextosPaquetes {
   masDe: (n: string) => string
   faltaInvertir: string
   notaMenos: (min: string, desde: number) => string
+  contarIdea: string
+  queNecesitas: string
+  queNecesitasEj: string
+  faltaNecesidad: string
+  etiquetaNecesidad: string
+  ideaTitulo: string
+  ideaPaso1: string
+  ideaEtiqueta: string
+  ideaWhatsApp: string
   etiquetaPresupuesto: string
 }
 
@@ -106,7 +115,16 @@ const es: { textos: TextosPaquetes; paquetes: Paquete[] } = {
     volver: 'Volver al formulario',
     mensajeWhatsApp: (p) => `Hola Almanac, quiero un presupuesto del paquete "${p}"`,
     minimo: (min) => `Proyectos a medida desde ${min} USD.`,
-    minimoMenos: (d) => `¿Tu presupuesto es menor? Tenemos sistemas listos desde ${d} USD al mes.`,
+    minimoMenos: (d) => `¿Tu presupuesto es menor? Cuéntanos qué necesitas y vemos qué encaja, o mira nuestros sistemas listos desde ${d} USD al mes.`,
+    contarIdea: 'Contar lo que necesito',
+    queNecesitas: '¿Qué necesitas? Cuéntanoslo con tus palabras.',
+    queNecesitasEj: 'Ej.: una web sencilla para mi estudio de arquitectura',
+    faltaNecesidad: 'Cuéntanos en una frase qué necesitas, para saber cómo ayudarte.',
+    etiquetaNecesidad: 'Necesita',
+    ideaTitulo: 'Cuéntanos qué necesitas',
+    ideaPaso1: 'Dinos qué necesitas y cuánto quieres invertir. Te decimos qué encaja contigo.',
+    ideaEtiqueta: 'Idea propia',
+    ideaWhatsApp: 'Hola Almanac, quiero contarles lo que necesito',
     verSistemas: 'Ver sistemas listos',
     invertir: '¿Cuánto quieres invertir en este proyecto?',
     invertirAyuda: 'En dólares (USD). Así te proponemos algo que encaje.',
@@ -114,7 +132,7 @@ const es: { textos: TextosPaquetes; paquetes: Paquete[] } = {
     entre: (a, b) => `${a} a ${b}`,
     masDe: (n) => `Más de ${n}`,
     faltaInvertir: 'Elige cuánto quieres invertir para continuar.',
-    notaMenos: (min, d) => `Los proyectos a medida empiezan en ${min} USD. Con menos presupuesto, lo que mejor te sirve son nuestros sistemas listos, desde ${d} USD al mes. Si prefieres, envíanos igual tu solicitud y lo vemos contigo.`,
+    notaMenos: (min, d) => `Los proyectos a medida empiezan en ${min} USD, pero no te vayas: cuéntanos abajo qué necesitas y vemos qué podemos hacer con tu presupuesto. Si lo que buscas es un sistema de gestión ya hecho, los tenemos desde ${d} USD al mes.`,
     etiquetaPresupuesto: 'Presupuesto',
   },
   paquetes: [
@@ -214,7 +232,16 @@ const en: typeof es = {
     volver: 'Back to the form',
     mensajeWhatsApp: (p) => `Hi Almanac, I’d like a quote for the "${p}" package`,
     minimo: (min) => `Custom projects from ${min} USD.`,
-    minimoMenos: (d) => `Smaller budget? We have ready-made systems from ${d} USD a month.`,
+    minimoMenos: (d) => `Smaller budget? Tell us what you need and we’ll see what fits, or look at our ready-made systems from ${d} USD a month.`,
+    contarIdea: 'Tell us what I need',
+    queNecesitas: 'What do you need? Tell us in your own words.',
+    queNecesitasEj: 'E.g. a simple website for my architecture studio',
+    faltaNecesidad: 'Tell us in one sentence what you need, so we know how to help.',
+    etiquetaNecesidad: 'Needs',
+    ideaTitulo: 'Tell us what you need',
+    ideaPaso1: 'Tell us what you need and how much you want to invest. We’ll tell you what fits.',
+    ideaEtiqueta: 'Own idea',
+    ideaWhatsApp: 'Hi Almanac, I’d like to tell you what I need',
     verSistemas: 'See ready-made systems',
     invertir: 'How much do you want to invest in this project?',
     invertirAyuda: 'In US dollars. It helps us propose something that fits.',
@@ -222,7 +249,7 @@ const en: typeof es = {
     entre: (a, b) => `${a} to ${b}`,
     masDe: (n) => `Over ${n}`,
     faltaInvertir: 'Choose how much you want to invest to continue.',
-    notaMenos: (min, d) => `Custom projects start at ${min} USD. With a smaller budget, our ready-made systems, from ${d} USD a month, will serve you best. If you prefer, send your request anyway and we’ll look at it with you.`,
+    notaMenos: (min, d) => `Custom projects start at ${min} USD, but don’t leave: tell us below what you need and we’ll see what we can do with your budget. If you’re after a ready-made management system, we have them from ${d} USD a month.`,
     etiquetaPresupuesto: 'Budget',
   },
   paquetes: [

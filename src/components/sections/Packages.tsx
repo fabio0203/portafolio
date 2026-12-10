@@ -12,9 +12,12 @@ export function Packages() {
   const { lang } = useLang()
   const { textos: t, paquetes } = PAQUETES[lang]
   const [abierto, setAbierto] = useState<Paquete | null>(null)
+  // Quien entra por "Contar lo que necesito" llega con el tramo "menos del mínimo" ya marcado
+  const [tramoInicial, setTramoInicial] = useState(-1)
 
   const elegir = (p: Paquete) => {
     registrarEvento('paquete', p.id)
+    setTramoInicial(-1)
     setAbierto(p)
   }
 
@@ -37,6 +40,15 @@ export function Packages() {
         <p className="mt-4 mb-12 max-w-2xl text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
           <strong style={{ color: 'var(--color-accent)', fontFamily: 'var(--font-display)' }}>{t.minimo(miles(PROYECTO_MINIMO_USD, lang))}</strong>{' '}
           {t.minimoMenos(PRODUCTO_DESDE_USD)}{' '}
+          <button
+            type="button"
+            onClick={() => { registrarEvento('paquete', 'idea'); setTramoInicial(0); setAbierto(paquetes[0]) }}
+            className="underline underline-offset-4 cursor-pointer"
+            style={{ color: 'var(--color-accent)' }}
+          >
+            {t.contarIdea}
+          </button>
+          {' · '}
           <a href="#nuestros-productos" className="underline underline-offset-4" style={{ color: 'var(--color-text)' }}>{t.verSistemas}</a>
         </p>
       </SectionReveal>
@@ -107,7 +119,7 @@ export function Packages() {
         })}
       </div>
 
-      <PresupuestoModal paquete={abierto} onClose={() => setAbierto(null)} />
+      <PresupuestoModal paquete={abierto} tramoInicial={tramoInicial} onClose={() => setAbierto(null)} />
     </section>
   )
 }
