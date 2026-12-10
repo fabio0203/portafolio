@@ -19,6 +19,7 @@ import { registrarVisita } from './lib/track'
 import { useRuta } from './lib/rutas'
 import { Productos, Gracias } from './paginas/Tienda'
 import { Privacidad } from './paginas/Privacidad'
+import { Clientes } from './paginas/Clientes'
 import { NuestrosProductos } from './components/sections/NuestrosProductos'
 import { ORDEN, LANDING } from './data/productos'
 import type { ProductoId } from './data/precios'
@@ -61,6 +62,7 @@ function pagina(ruta: string) {
   if (m && (ORDEN as string[]).includes(m[1])) return <ALaLanding id={m[1] as ProductoId} />
   if (ruta === '/gracias') return <Gracias />
   if (ruta === '/privacidad') return <Privacidad />
+  if (ruta === '/clientes') return <Clientes />
   return (
     <>
       <Hero />

@@ -8,6 +8,9 @@ import { type CaseStudy } from '../../data/content'
 import { useSite } from '../../i18n/LangContext'
 import { assetUrl } from '../../lib/assetUrl'
 import { Carrusel } from '../ui/Carrusel'
+import { CLIENTES } from '../../data/clientes'
+import { useLang } from '../../i18n/LangContext'
+import { alPulsarEnlace } from '../../lib/rutas'
 
 function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
   const ui = useSite().ui
@@ -225,6 +228,7 @@ function CaseCard({ cs, index }: { cs: CaseStudy; index: number }) {
 export function CaseStudies() {
   const siteData = useSite()
   const ui = siteData.ui
+  const { lang } = useLang()
   return (
     <section id="cases" className="py-16 md:py-24 px-6 md:px-12 max-w-7xl mx-auto">
       <div className="mb-4">
@@ -256,6 +260,17 @@ export function CaseStudies() {
       {siteData.caseStudies.map((cs, i) => (
         <CaseCard key={cs.id} cs={cs as CaseStudy} index={i} />
       ))}
+
+      <div className="pt-4">
+        <a
+          href="/clientes"
+          onClick={(e) => alPulsarEnlace(e, '/clientes')}
+          className="inline-flex items-center justify-center px-7 rounded-full text-sm font-semibold"
+          style={{ minHeight: 48, border: '1px solid rgba(212,175,55,0.6)', color: 'var(--color-accent)', fontFamily: 'var(--font-display)' }}
+        >
+          {CLIENTES[lang].textos.enLaPortada} →
+        </a>
+      </div>
     </section>
   )
 }

@@ -4,6 +4,7 @@ import { useLang } from '../../i18n/LangContext'
 import { useContactModal } from '../../context/ContactModalContext'
 import { navegar } from '../../lib/rutas'
 import { textosTienda } from '../../data/productos'
+import { CLIENTES } from '../../data/clientes'
 
 
 export function Navbar() {
@@ -16,7 +17,7 @@ export function Navbar() {
   const links = [
     { label: ui.nav.services, href: '#services' },
     { label: textosTienda[lang].nav, href: '/productos' },
-    { label: ui.nav.cases, href: '#cases' },
+    { label: CLIENTES[lang].textos.kicker, href: '/clientes' },
     { label: ui.nav.packages, href: '#packages' },
     { label: ui.nav.audit, href: '#audit' },
     { label: ui.nav.contact, href: '#contact' },
