@@ -13,7 +13,7 @@ export const config = {
   // Diagnóstico gratis (#audit). Vacía = modo simulación (no guarda nada ni crea citas).
   // Cuando Fabio pegue el Codigo.gs de la rama «diagnostico» y haga «Nueva versión», poner aquí la misma URL que apiWeb.
   // Para probar sin tocar esto: añadir ?script=<URL …/exec> a la dirección de la web.
-  diagnosticoScript: '',
+  diagnosticoScript: 'https://script.google.com/macros/s/AKfycbxU1TfGjob_7YWdADHcXWi0UWn-Mr4h4NYSBE8QPW9oInfJn11AS0OvWwl-B6www20/exec',
   // Mostrar los precios "desde" en la sección de paquetes
   mostrarPrecios: false,
 }
