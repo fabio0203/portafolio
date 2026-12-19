@@ -73,3 +73,87 @@ body { margin: 0; overflow-x: hidden; }
 
 /* ─── Selection ─────────────────────────────────────────────────────── */
 ::selection { background: var(--color-accent); color: #000; }
+
+/* ─── Diagnóstico gratis (#audit) ───────────────────────────────────── */
+.dg-h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; line-height: 1.15; color: var(--color-text); margin: 0; outline: none; }
+.dg-nota { color: var(--color-muted); font-size: 0.9rem; line-height: 1.5; margin: 0.35rem 0 0; }
+.dg-legal { color: var(--color-muted); font-size: 0.75rem; line-height: 1.5; margin: 0; }
+.dg-error { color: #ffb4a8; font-size: 0.875rem; margin: 0; min-height: 0; }
+.dg-error:empty { display: none; }
+.dg-sim { font-size: 0.75rem; line-height: 1.45; color: var(--color-accent); background: rgba(212,175,55,0.08); border: 1px dashed rgba(212,175,55,0.35); border-radius: 0.75rem; padding: 0.55rem 0.75rem; margin: 0 0 1rem; }
+.dg-pasos { display: flex; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1.25rem; font-size: 0.75rem; color: var(--color-muted); }
+.dg-pasos li { flex: 1; display: flex; align-items: center; gap: 0.45rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--color-border); transition: color .25s, border-color .25s; }
+.dg-pasos li span { width: 1.4rem; height: 1.4rem; border-radius: 999px; display: grid; place-items: center; font-size: 0.7rem; border: 1px solid var(--color-border); flex-shrink: 0; }
+.dg-pasos li.activo { color: var(--color-text); border-color: var(--color-accent); }
+.dg-pasos li.activo span { background: var(--color-accent); border-color: var(--color-accent); color: #000; font-weight: 700; }
+.dg-pasos li.hecho { color: var(--color-accent); border-color: rgba(212,175,55,0.4); }
+.dg-pasos li.hecho span { border-color: var(--color-accent); }
+.dg-campo { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; color: var(--color-text); }
+.dg-campo small { color: var(--color-muted); font-weight: 400; }
+.dg-campo input, .dg-tel input { width: 100%; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 0.75rem; padding: 0.8rem 1rem; color: var(--color-text); font-size: 16px; outline: none; transition: border-color .2s; min-height: 48px; }
+.dg-campo input:focus, .dg-tel input:focus { border-color: var(--color-accent); }
+.dg-campo input[aria-invalid="true"], .dg-tel input[aria-invalid="true"] { border-color: #ffb4a8; }
+.dg-campo input::placeholder { color: #4a4a4a; }
+.dg-tel { display: grid; grid-template-columns: 5.2rem 1fr; gap: 0.5rem; }
+.dg fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.dg legend { font-size: 0.85rem; color: var(--color-text); margin-bottom: 0.55rem; padding: 0; }
+.dg-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.dg-chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dg-chips label { display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font-size: 0.85rem; cursor: pointer; transition: border-color .2s, background .2s, color .2s, transform .15s var(--ease-expo); user-select: none; }
+.dg-chips label:hover { border-color: #3a3a3a; }
+.dg-chips label:active { transform: scale(0.97); }
+.dg-chips input:checked + label { border-color: var(--color-accent); background: rgba(212,175,55,0.12); color: var(--color-accent); }
+.dg-chips input:focus-visible + label { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.dg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; min-height: 52px; padding: 0.9rem 1.25rem; border-radius: 999px; border: none; cursor: pointer; background: var(--color-accent); color: #000; font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em; text-align: center; text-decoration: none; transition: background .3s, transform .3s, opacity .2s; }
+.dg-btn:hover:not(:disabled) { background: #fff; transform: translateY(-2px); }
+.dg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.dg-btn:focus-visible, .dg-link:focus-visible, .dg-dias button:focus-visible, .dg-horas button:focus-visible, .dg-demo:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.dg-btn.dg-sec { background: transparent; color: var(--color-text); border: 1px solid var(--color-border); }
+.dg-btn.dg-sec:hover { background: var(--color-surface); border-color: var(--color-accent); color: var(--color-accent); }
+.dg-btn.dg-wa { background: transparent; color: var(--color-accent); border: 1px solid var(--color-accent); }
+.dg-btn.dg-wa:hover { background: var(--color-accent); color: #000; }
+.dg-link { background: none; border: 0; color: var(--color-muted); font-size: 0.8rem; cursor: pointer; align-self: flex-start; padding: 0.25rem 0; }
+.dg-link:hover { color: var(--color-text); }
+.dg-dias { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: none; }
+.dg-dias::-webkit-scrollbar { display: none; }
+.dg-dias button { flex: 0 0 auto; width: 4.4rem; display: flex; flex-direction: column; align-items: center; gap: 0.1rem; padding: 0.6rem 0.25rem; border-radius: 1rem; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-muted); font-size: 0.7rem; text-transform: capitalize; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+.dg-dias button b { font-family: var(--font-display); font-size: 1.3rem; color: var(--color-text); }
+.dg-dias button[aria-pressed="true"] { border-color: var(--color-accent); background: rgba(212,175,55,0.12); color: var(--color-accent); }
+.dg-dias button[aria-pressed="true"] b { color: var(--color-accent); }
+.dg-horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); gap: 0.5rem; }
+.dg-horas button { min-height: 48px; padding: 0.55rem 0.4rem; border-radius: 0.75rem; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font-size: 0.9rem; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1.2; transition: border-color .2s, background .2s, color .2s; }
+.dg-horas button small { font-weight: 400; font-size: 0.7rem; color: var(--color-muted); }
+.dg-horas button:hover { border-color: #3a3a3a; }
+.dg-horas button[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: #000; }
+.dg-horas button[aria-pressed="true"] small { color: rgba(0,0,0,0.65); }
+.dg-ok { width: 3rem; height: 3rem; border-radius: 999px; background: var(--color-accent); display: grid; place-items: center; }
+.dg-cuando { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem; border-radius: 1rem; background: var(--color-surface); border: 1px solid var(--color-border); }
+.dg-cuando b { font-family: var(--font-display); color: var(--color-text); font-size: 1.05rem; text-transform: none; }
+.dg-cuando span { color: var(--color-muted); font-size: 0.85rem; }
+.dg-meet { color: var(--color-accent); font-weight: 600; word-break: break-all; font-size: 0.95rem; }
+.dg-foto { position: relative; width: 56px; height: 56px; border-radius: 999px; overflow: hidden; display: grid; place-items: center; background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.4); flex-shrink: 0; }
+.dg-foto span { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; color: var(--color-accent); }
+.dg-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dg-demo { display: block; border-radius: 1rem; overflow: hidden; border: 1px solid var(--color-border); background: var(--color-surface-2); text-decoration: none; transition: border-color .3s, transform .3s var(--ease-expo); }
+.dg-demo:hover { border-color: rgba(212,175,55,0.5); transform: translateY(-3px); }
+.dg-demo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+/* Botón flotante */
+.dg-chat { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 80; font-family: var(--font-body); }
+.dg-chat-b { width: 58px; height: 58px; border-radius: 999px; border: 0; background: var(--color-accent); color: #000; display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 30px -10px rgba(212,175,55,0.55); transition: transform .2s var(--ease-expo), background .3s; }
+.dg-chat-b:hover { background: #fff; transform: translateY(-2px); }
+.dg-chat-b:active { transform: scale(0.95); }
+.dg-chat-b:focus-visible, .dg-chat-o:focus-visible, .dg-chat-x:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.dg-chat-p { position: absolute; right: 0; bottom: 70px; width: min(320px, calc(100vw - 32px)); background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); border-radius: 1.25rem; padding: 0.9rem; box-shadow: 0 24px 60px -20px rgba(0,0,0,0.8); transform-origin: bottom right; transition: opacity .18s ease, transform .18s var(--ease-expo); }
+.dg-chat-p[hidden] { display: block; opacity: 0; transform: scale(0.96) translateY(6px); pointer-events: none; visibility: hidden; }
+.dg-chat-hola { margin: 0; background: var(--color-surface-2); border-radius: 1rem 1rem 1rem 0.3rem; padding: 0.6rem 0.75rem; font-size: 0.9rem; line-height: 1.4; }
+.dg-chat-x { background: none; border: 0; color: var(--color-muted); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 0.1rem 0.3rem; }
+.dg-chat-o { display: block; text-decoration: none; border: 1px solid var(--color-border); border-radius: 0.9rem; padding: 0.65rem 0.8rem; margin-top: 0.5rem; color: var(--color-text); transition: border-color .2s; }
+.dg-chat-o:hover { border-color: var(--color-accent); }
+.dg-chat-o b { display: block; font-family: var(--font-display); font-size: 0.9rem; }
+.dg-chat-o span { font-size: 0.8rem; color: var(--color-muted); }
+.dg-chat-o.dg-chat-d { background: var(--color-accent); border-color: var(--color-accent); color: #000; }
+.dg-chat-o.dg-chat-d span { color: rgba(0,0,0,0.7); }
+@media (prefers-reduced-motion: reduce) {
+  .dg *, .dg-chat * { transition: none !important; }
+}

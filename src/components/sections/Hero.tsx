@@ -124,7 +124,7 @@ export function Hero() {
         >
           <button
             onClick={() => {
-              registrarEvento('cta_auditoria', 'hero')
+              registrarEvento('cta_diagnostico', 'hero')
               document.querySelector('#audit')?.scrollIntoView({ behavior: 'smooth' })
             }}
             className="group inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold text-sm transition-all duration-300"

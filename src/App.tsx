@@ -13,7 +13,8 @@ import { Projects } from './components/sections/Projects'
 import { Services } from './components/sections/Services'
 import { Contact } from './components/sections/Contact'
 import { Packages } from './components/sections/Packages'
-import { Audit } from './components/sections/Audit'
+import { Diagnostico } from './components/sections/Diagnostico'
+import { ChatFlotante } from './components/ui/ChatFlotante'
 import { LangProvider } from './i18n/LangContext'
 import { registrarVisita } from './lib/track'
 import { useRuta } from './lib/rutas'
@@ -45,6 +46,7 @@ export default function App() {
       <main key={ruta}>{pagina(ruta)}</main>
       <Footer />
       <ContactModal />
+      <ChatFlotante />
     </ContactModalProvider>
     </LangProvider>
   )
@@ -72,7 +74,7 @@ function pagina(ruta: string) {
       <NuestrosProductos />
       <Services />
       <Packages />
-      <Audit />
+      <Diagnostico />
       <Contact />
     </>
   )

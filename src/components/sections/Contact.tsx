@@ -1,6 +1,7 @@
 import { SectionReveal } from '../ui/SectionReveal'
 import { useSite } from '../../i18n/LangContext'
 import { useContactModal } from '../../context/ContactModalContext'
+import { registrarEvento } from '../../lib/track'
 
 export function Contact() {
   const siteData = useSite()
@@ -85,6 +86,32 @@ export function Contact() {
               {ui.talk}
               <span className="transition-transform duration-300 group-hover:translate-x-1">↗</span>
             </button>
+            <a
+              href="#audit"
+              onClick={(e) => {
+                e.preventDefault()
+                registrarEvento('cta_diagnostico', 'contacto')
+                document.getElementById('audit')?.scrollIntoView({ behavior: 'smooth' })
+              }}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-5 rounded-full font-semibold text-sm transition-all duration-300 no-underline"
+              style={{
+                background: 'transparent',
+                color: 'var(--color-text)',
+                fontFamily: 'var(--font-display)',
+                letterSpacing: '0.05em',
+                border: '1px solid var(--color-border)',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = 'var(--color-accent)'
+                e.currentTarget.style.color = 'var(--color-accent)'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = 'var(--color-border)'
+                e.currentTarget.style.color = 'var(--color-text)'
+              }}
+            >
+              {ui.contactDiag}
+            </a>
           </div>
         </SectionReveal>
 
