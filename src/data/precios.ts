@@ -22,8 +22,8 @@ export const PRECIOS: Record<ProductoId, Record<PlanId, number | null>> = {
 
 /** Landing de cada producto dentro de la web. La página de después del pago es <ruta>empezar/. */
 export const RUTAS: Record<ProductoId, string> = {
-  astrogestion: '/astrogestion/',
-  fitmanager: '/fitmanager/',
+  astrogestion: '/productos/astrogestion/',
+  fitmanager: '/productos/fitmanager/',
 }
 
 export const ENTREGAS: Record<ProductoId, EntregaId[]> = {

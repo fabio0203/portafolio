@@ -248,8 +248,8 @@ const es = {
       demosTitulo: 'Así trabajamos',
       demoEjemplo: 'negocio de ejemplo',
       demos: [
-        { nombre: 'Clínica Aurora', texto: 'Clínica: web, citas en línea, panel y asistente', href: 'https://almanac-demos.pages.dev/demos/clinica-aurora/', img: '/diagnostico/demo-clinica.webp' },
-        { nombre: 'Navaja Barber Club', texto: 'Barbería: reservas por silla, tarjeta de sellos y panel', href: 'https://almanac-demos.pages.dev/demos/barberia-navaja/', img: '/diagnostico/demo-barberia.webp' },
+        { nombre: 'Clínica Aurora', texto: 'Clínica: web, citas en línea, panel y asistente', href: 'https://almanac-solutions.tech/demos/clinica-aurora/', img: '/diagnostico/demo-clinica.webp' },
+        { nombre: 'Navaja Barber Club', texto: 'Barbería: reservas por silla, tarjeta de sellos y panel', href: 'https://almanac-solutions.tech/demos/barberia-navaja/', img: '/diagnostico/demo-barberia.webp' },
       ],
       pasos: ['Tus datos', 'Tu hora', 'Listo'],
       t1: 'Reserva tu diagnóstico',
@@ -487,8 +487,8 @@ const en: SiteData = {
       demosTitulo: 'How we work',
       demoEjemplo: 'sample business',
       demos: [
-        { nombre: 'Clínica Aurora', texto: 'Clinic: website, online booking, dashboard and assistant', href: 'https://almanac-demos.pages.dev/demos/clinica-aurora/', img: '/diagnostico/demo-clinica.webp' },
-        { nombre: 'Navaja Barber Club', texto: 'Barbershop: booking by chair, loyalty card and dashboard', href: 'https://almanac-demos.pages.dev/demos/barberia-navaja/', img: '/diagnostico/demo-barberia.webp' },
+        { nombre: 'Clínica Aurora', texto: 'Clinic: website, online booking, dashboard and assistant', href: 'https://almanac-solutions.tech/demos/clinica-aurora/', img: '/diagnostico/demo-clinica.webp' },
+        { nombre: 'Navaja Barber Club', texto: 'Barbershop: booking by chair, loyalty card and dashboard', href: 'https://almanac-solutions.tech/demos/barberia-navaja/', img: '/diagnostico/demo-barberia.webp' },
       ],
       pasos: ['Your details', 'Your time', 'Done'],
       t1: 'Book your diagnosis',

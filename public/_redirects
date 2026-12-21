@@ -1,2 +1,4 @@
-/productos/fitmanager /fitmanager/ 302
-/productos/astrogestion /astrogestion/ 302
+/fitmanager /productos/fitmanager/ 301
+/fitmanager/* /productos/fitmanager/:splat 301
+/astrogestion /productos/astrogestion/ 301
+/astrogestion/* /productos/astrogestion/:splat 301
