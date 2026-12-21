@@ -2,3 +2,12 @@
 /fitmanager/* /productos/fitmanager/:splat 301
 /astrogestion /productos/astrogestion/ 301
 /astrogestion/* /productos/astrogestion/:splat 301
+# Enlaces cortos a la auditoría gratis (uno por red, para saber de dónde llega cada contacto)
+/auditoria /?utm_source=directo&utm_campaign=auditoria#audit 302
+/auditoria/ /?utm_source=directo&utm_campaign=auditoria#audit 302
+/auditoria/instagram /?utm_source=instagram&utm_campaign=auditoria#audit 302
+/auditoria/instagram/ /?utm_source=instagram&utm_campaign=auditoria#audit 302
+/auditoria/whatsapp /?utm_source=whatsapp&utm_campaign=auditoria#audit 302
+/auditoria/whatsapp/ /?utm_source=whatsapp&utm_campaign=auditoria#audit 302
+/auditoria/facebook /?utm_source=facebook&utm_campaign=auditoria#audit 302
+/auditoria/facebook/ /?utm_source=facebook&utm_campaign=auditoria#audit 302
