@@ -65,7 +65,8 @@ const rellenar = (s: string, v: Record<string, string>) => s.replace(/\{(\w)\}/g
 type Respuesta = { ok: boolean; error?: string; codigo?: string; resultado?: Record<string, unknown> }
 type Cita = { inicio: string; fin: string; meet: string }
 
-export function Diagnostico() {
+/** directo: página /auditoria. En el móvil deja el titular y el formulario arriba, sin el resto. */
+export function Diagnostico({ directo = false }: { directo?: boolean }) {
   const { lang, site } = useLang()
   const t = site.ui.diag
   const SCRIPT = useMemo(() => scriptUrl(), [])
@@ -256,9 +257,9 @@ export function Diagnostico() {
             </h2>
           </SectionReveal>
           <SectionReveal delay={0.15}>
-            <p className="text-base leading-relaxed" style={{ color: 'var(--color-muted)' }}>{t.text}</p>
+            <p className={`text-base leading-relaxed ${directo ? 'hidden lg:block' : ''}`} style={{ color: 'var(--color-muted)' }}>{t.text}</p>
           </SectionReveal>
-          <ul className="flex flex-col gap-3">
+          <ul className={`${directo ? 'hidden lg:flex' : 'flex'} flex-col gap-3`}>
             {t.points.map((p) => (
               <li key={p} className="flex items-start gap-3 text-sm leading-relaxed" style={{ color: 'var(--color-text)' }}>
                 <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 mt-px"
@@ -267,7 +268,7 @@ export function Diagnostico() {
               </li>
             ))}
           </ul>
-          <div className="flex items-center gap-4 pt-2">
+          <div className={`${directo ? 'hidden lg:flex' : 'flex'} items-center gap-4 pt-2`}>
             <div className="dg-foto" aria-hidden>
               <span>F</span>
               <img src="/sobre/fabio.jpg" alt="" width={56} height={56} style={{ opacity: 0 }} onLoad={(e) => { e.currentTarget.style.opacity = '1' }} onError={(e) => e.currentTarget.remove()} />
@@ -277,7 +278,7 @@ export function Diagnostico() {
               <span className="text-sm" style={{ color: 'var(--color-muted)' }}>{t.fabioRol}</span>
             </div>
           </div>
-          <div className="flex flex-col gap-3 pt-2">
+          <div className={`${directo ? 'hidden lg:flex' : 'flex'} flex-col gap-3 pt-2`}>
             <span className="text-xs font-medium tracking-[0.2em] uppercase" style={{ color: 'var(--color-muted)' }}>{t.demosTitulo}</span>
             <div className="grid grid-cols-2 gap-3">
               {t.demos.map((x) => (

@@ -25,6 +25,13 @@ import { NuestrosProductos } from './components/sections/NuestrosProductos'
 import { ORDEN, LANDING } from './data/productos'
 import type { ProductoId } from './data/precios'
 
+// /auditoria y /auditoria/<red>: enlaces cortos para los perfiles. Se abre solo el formulario
+// y se anota la red como utm_source, igual que en los enlaces largos.
+const atajo = window.location.pathname.match(/^\/auditoria(?:\/(instagram|whatsapp|facebook))?\/?$/)
+if (atajo && !window.location.search) {
+  window.history.replaceState(null, '', `${window.location.pathname}?utm_source=${atajo[1] || 'directo'}&utm_campaign=auditoria`)
+}
+
 export default function App() {
   const ruta = useRuta()
   const reduced = useReducedMotion()
@@ -65,6 +72,7 @@ function pagina(ruta: string) {
   if (ruta === '/gracias') return <Gracias />
   if (ruta === '/privacidad') return <Privacidad />
   if (ruta === '/clientes') return <Clientes />
+  if (/^\/auditoria(\/[a-z]+)?$/.test(ruta)) return <div className="pt-6 md:pt-8"><Diagnostico directo /></div>
   return (
     <>
       <Hero />
