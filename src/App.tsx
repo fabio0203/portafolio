@@ -26,10 +26,10 @@ import { ORDEN, LANDING } from './data/productos'
 import type { ProductoId } from './data/precios'
 
 // /auditoria y /auditoria/<red>: enlaces cortos para los perfiles. Se abre solo el formulario
-// y se anota la red como utm_source, igual que en los enlaces largos.
+// y se anota la red como utm_source. /auditoria a secas se queda limpia, sin etiquetas.
 const atajo = window.location.pathname.match(/^\/auditoria(?:\/(instagram|whatsapp|facebook))?\/?$/)
-if (atajo && !window.location.search) {
-  window.history.replaceState(null, '', `${window.location.pathname}?utm_source=${atajo[1] || 'directo'}&utm_campaign=auditoria`)
+if (atajo?.[1] && !window.location.search) {
+  window.history.replaceState(null, '', `${window.location.pathname}?utm_source=${atajo[1]}&utm_campaign=auditoria`)
 }
 
 export default function App() {
