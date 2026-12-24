@@ -7,7 +7,7 @@
   if (window.__almanacAgenda) return;
   window.__almanacAgenda = true;
   var API = 'https://script.google.com/macros/s/AKfycbxU1TfGjob_7YWdADHcXWi0UWn-Mr4h4NYSBE8QPW9oInfJn11AS0OvWwl-B6www20/exec';
-  var WA = '50769469760';
+  var WA = '5354355886';
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:';
   var pruebaApi = window.__agendaApi || '';
   var en = function () { return /^en/i.test(document.documentElement.lang || ''); };
@@ -153,7 +153,7 @@
       '<div class="cita-campos">' +
         '<label class="ancho"><span class="cita-etq">' + t.nombre + '</span><input type="text" name="nombre" autocomplete="name" maxlength="80" required></label>' +
         '<label><span class="cita-etq">' + t.correo + '</span><input type="email" name="correo" autocomplete="email" maxlength="120" inputmode="email"></label>' +
-        '<label><span class="cita-etq">' + t.tel + '</span><input type="tel" name="telefono" autocomplete="tel" maxlength="40" inputmode="tel" placeholder="+507…"></label>' +
+        '<label><span class="cita-etq">' + t.tel + '</span><input type="tel" name="telefono" autocomplete="tel" maxlength="40" inputmode="tel" placeholder="+53…"></label>' +
         '<label class="ancho"><span class="cita-etq">' + t.tema + '</span><input type="text" name="tema" maxlength="200" value="' + esc(tema) + '"></label>' +
         '<label class="cita-trampa" aria-hidden="true">Web<input type="text" name="web" tabindex="-1" autocomplete="off"></label>' +
       '</div>' +

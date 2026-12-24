@@ -1,7 +1,7 @@
 /* FitManager · landing. Movimiento con transform y opacity; el scroll es la línea de tiempo del recorrido. */
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbxU1TfGjob_7YWdADHcXWi0UWn-Mr4h4NYSBE8QPW9oInfJn11AS0OvWwl-B6www20/exec';
-  var WA = '50769469760';
+  var WA = '5354355886';
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ── Medición propia de Almanac (misma que la web principal) ── */

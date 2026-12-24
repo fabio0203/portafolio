@@ -5,7 +5,7 @@
   var yo = document.currentScript;
   var PRODUCTO = yo.getAttribute('data-producto'), NOMBRE = yo.getAttribute('data-nombre') || PRODUCTO;
   var API = 'https://script.google.com/macros/s/AKfycbxU1TfGjob_7YWdADHcXWi0UWn-Mr4h4NYSBE8QPW9oInfJn11AS0OvWwl-B6www20/exec';
-  var WA = '50769469760';
+  var WA = '5354355886';
   var q = new URLSearchParams(location.search);
   var ref = (q.get('ref') || '').trim();
   var entrega = q.get('entrega') === 'descarga' ? 'descarga' : 'nube';

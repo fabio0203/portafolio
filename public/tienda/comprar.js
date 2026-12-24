@@ -8,7 +8,7 @@
   var PRODUCTO = yo.getAttribute('data-producto');
   var NOMBRE = yo.getAttribute('data-nombre') || PRODUCTO;
   var API = 'https://script.google.com/macros/s/AKfycbxU1TfGjob_7YWdADHcXWi0UWn-Mr4h4NYSBE8QPW9oInfJn11AS0OvWwl-B6www20/exec';
-  var WA = '50769469760';
+  var WA = '5354355886';
   var precio = Number(yo.getAttribute('data-precio')) || 0;
   var pagos = false;
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:';
@@ -87,7 +87,7 @@
       '<div class="tc-campos">' +
         '<label><span>Tu nombre</span><input type="text" name="nombre" autocomplete="name" required maxlength="80"></label>' +
         '<label><span>Correo</span><input type="email" name="correo" autocomplete="email" required maxlength="120" inputmode="email"></label>' +
-        '<label><span>WhatsApp</span><input type="tel" name="telefono" autocomplete="tel" maxlength="40" inputmode="tel" placeholder="+507…"></label>' +
+        '<label><span>WhatsApp</span><input type="tel" name="telefono" autocomplete="tel" maxlength="40" inputmode="tel" placeholder="+53…"></label>' +
       '</div>' +
       '<button type="submit" class="tc-ir"></button>' +
       '<button type="button" class="tc-wa">Prefiero coordinarlo por WhatsApp</button>' +
