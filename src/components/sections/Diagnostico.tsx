@@ -270,8 +270,7 @@ export function Diagnostico({ directo = false }: { directo?: boolean }) {
           </ul>
           <div className={`${directo ? 'hidden lg:flex' : 'flex'} items-center gap-4 pt-2`}>
             <div className="dg-foto" aria-hidden>
-              <span>F</span>
-              <img src="/sobre/fabio.jpg" alt="" width={56} height={56} style={{ opacity: 0 }} onLoad={(e) => { e.currentTarget.style.opacity = '1' }} onError={(e) => e.currentTarget.remove()} />
+              <span>A</span>
             </div>
             <div className="flex flex-col">
               <b style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text)' }}>{t.fabio}</b>
