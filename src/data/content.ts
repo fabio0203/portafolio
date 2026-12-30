@@ -130,8 +130,8 @@ const es = {
       solution:
         'Construimos desde cero una presencia digital completa: un sitio web optimizado para conversión, una estrategia SEO integral, automatizaciones de correo y un recurso descargable para captar clientes potenciales.',
       metrics: [
-        { prefix: '#', value: 1, suffix: '', label: 'Entre empresas del sector en Google' },
-        { value: 5, suffix: '', label: 'Palabras clave en primeras posiciones' },
+        { prefix: '#', value: 1, suffix: '', label: 'En Google dentro de su sector, cuando llevábamos su SEO' },
+        { value: 5, suffix: '', label: 'Palabras clave en primeras posiciones, en esa etapa' },
         { value: 95, suffix: '%', label: 'Rendimiento GTMetrix (calificación A)' },
         { display: '<1s', value: 0, suffix: '', label: 'Tiempo de carga' },
       ],
@@ -402,8 +402,8 @@ const en: SiteData = {
       problem: 'Pacunato S.A., an import and export company, had no digital presence at all. It was invisible to anyone searching for its services online.',
       solution: 'We built a complete digital presence from scratch: a conversion-focused website, a full SEO strategy, email automations and a downloadable lead magnet.',
       metrics: [
-        { prefix: '#', value: 1, suffix: '', label: 'Among companies in its sector on Google' },
-        { value: 5, suffix: '', label: 'Keywords in top positions' },
+        { prefix: '#', value: 1, suffix: '', label: 'On Google within its sector, while we ran its SEO' },
+        { value: 5, suffix: '', label: 'Keywords in top positions, during that period' },
         { value: 95, suffix: '%', label: 'GTMetrix performance (grade A)' },
         { display: '<1s', value: 0, suffix: '', label: 'Load time' },
       ],
